@@ -338,7 +338,7 @@ fun AutomationsScreen(viewModel: AppViewModel) {
         ) {
             ToggleRow(
                 label = uiString(R.string.l10n_automations_screen_watch_for_early_illness_signs_4c22e127),
-                help = "Needs at least 14 days of history. When two or more signals drift together you get a banner on Today and a notification, at most once a day.",
+                help = "Needs at least 14 days of history. You get a gentle notification when signals start creeping up, and a banner on Today plus a notification when two or more climb further. Each at most once a day.",
                 checked = illnessWatch,
                 onChange = { viewModel.setIllnessWatchEnabled(it) },
             )

@@ -30,6 +30,11 @@ enum TodaySection: String, CaseIterable, Identifiable {
     case workouts
     case heartRate
     case recoveryVitals
+    /// The always-visible illness score tile (0–100 + 7-day trend). Sits after Recovery Vitals, whose
+    /// signals it is built from.
+    case illnessScore
+    /// "How ready is my body for a drink tonight?" (AlcoholReadiness), next to the illness score it uses.
+    case alcoholReadiness
     case yourCards
     case menstrualCycle
     case journal
@@ -50,6 +55,8 @@ enum TodaySection: String, CaseIterable, Identifiable {
         case .workouts:       return String(localized: "Workouts")
         case .heartRate:      return String(localized: "Heart Rate")
         case .recoveryVitals: return String(localized: "Recovery Vitals")
+        case .illnessScore:   return String(localized: "Illness score")
+        case .alcoholReadiness: return String(localized: "Drink readiness")
         case .yourCards:      return String(localized: "Your Cards")
         case .menstrualCycle: return String(localized: "Menstrual Cycle")
         case .journal:        return String(localized: "Journal")
@@ -60,8 +67,8 @@ enum TodaySection: String, CaseIterable, Identifiable {
     /// The original, hard-coded section order — the default when the layout isn't customised. The journal
     /// widget (#656) is last by default, where it was first added, above the data-sources card.
     static let defaultOrder: [TodaySection] = [
-        .hero, .liveSession, .synthesis, .keyMetrics, .workouts, .heartRate, .recoveryVitals, .yourCards,
-        .menstrualCycle, .journal, .addedCards,
+        .hero, .liveSession, .synthesis, .keyMetrics, .workouts, .heartRate, .recoveryVitals, .illnessScore,
+        .alcoholReadiness, .yourCards, .menstrualCycle, .journal, .addedCards,
     ]
 }
 

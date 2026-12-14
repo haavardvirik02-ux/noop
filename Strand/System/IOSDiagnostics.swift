@@ -87,14 +87,26 @@ struct IOSDiagnostics {
 
     // MARK: Derived
 
-    /// Whole days until the sideload certificate / provisioning profile expires (negative if already
-    /// expired). nil when there's no embedded profile or it can't be parsed (e.g. App Store / macOS).
-    func expiryDaysRemaining() -> Int? {
+    /// What the embedded profile's expiry can honestly say about this install.
+    enum SideloadExpiryStatus: Equatable {
+        /// Whole calendar days until the EMBEDDED profile expires (0 = later today). An upper bound on
+        /// nothing: a refresh since install may have pushed the real date further out (see below).
+        case daysRemaining(Int)
+        /// The embedded profile's expiry has passed, yet the app is running, so iOS holds a newer profile.
+        /// AltStore / SideStore refresh by installing a fresh profile on the device without touching the
+        /// bundle's `embedded.mobileprovision`, and the sandbox cannot read the installed one, so the real
+        /// date is unknown here. Reporting this as "expired" would claim something the launch disproves.
+        case renewedOutsideBundle
+    }
+
+    /// The expiry status of this sideload, or nil when there's no embedded profile or it can't be parsed
+    /// (e.g. App Store / macOS).
+    func sideloadExpiryStatus(now: Date = Date()) -> SideloadExpiryStatus? {
         guard let expiry = sideloadExpiry else { return nil }
+        if expiry <= now { return .renewedOutsideBundle }
         let cal = Calendar.current
-        let from = cal.startOfDay(for: Date())
-        let to = cal.startOfDay(for: expiry)
-        return cal.dateComponents([.day], from: from, to: to).day
+        let days = cal.dateComponents([.day], from: cal.startOfDay(for: now), to: cal.startOfDay(for: expiry)).day ?? 0
+        return .daysRemaining(max(days, 0))
     }
 
     /// Whether this build's background-task identifiers can register at all, as a line, or nil when fine.
@@ -148,12 +160,13 @@ struct IOSDiagnostics {
         if let side = isSideloaded { lines.append("Sideloaded build: \(side ? "yes" : "no (App Store / TestFlight)")") }
         // #2553: silent unless it is actually broken, so an ordinary install's export is unchanged.
         if let broken = Self.backgroundTaskIdentityFault() { lines.append(broken) }
-        if let days = expiryDaysRemaining() {
-            if days < 0 {
-                lines.append("Sideload expiry: EXPIRED \(-days) day\(abs(days) == 1 ? "" : "s") ago - re-sign to relaunch")
-            } else {
-                lines.append("Sideload expiry: \(days) day\(days == 1 ? "" : "s") remaining")
-            }
+        switch sideloadExpiryStatus() {
+        case .daysRemaining(let days)?:
+            lines.append("Sideload expiry (embedded profile): \(days) day\(days == 1 ? "" : "s") remaining - a later AltStore/SideStore refresh is not reflected")
+        case .renewedOutsideBundle?:
+            lines.append("Sideload expiry: embedded profile has passed but the app launched, so it was renewed outside the bundle (real date unknown)")
+        case nil:
+            break
         }
         return lines
         #elseif os(macOS)

@@ -178,6 +178,7 @@ import com.noop.ble.WhoopModel
 import com.noop.data.DailyMetric
 import com.noop.protocol.Whoop5RR
 import com.noop.widget.StressPoint
+import com.noop.widget.StressTrace
 import com.noop.widget.StressWidgetProducer
 import com.noop.widget.WidgetSnapshotStore
 import com.noop.data.HrBucket
@@ -347,10 +348,12 @@ fun TodayScreen(
     // active ring's battery instead of nothing. Changes a few times a session, no per-tick churn.
     val ouraBatteryPct by viewModel.ouraBatteryPct.collectAsStateWithLifecycle()
     val v5Signals by viewModel.v5Signals.collectAsStateWithLifecycle()
+    val alcoholReadiness by viewModel.alcoholReadiness.collectAsStateWithLifecycle()
     val cycleEnabled by viewModel.cycleTrackingEnabled.collectAsStateWithLifecycle()
     val cycleHidden by viewModel.cycleAwarenessHidden.collectAsStateWithLifecycle()
     val periodStarts by viewModel.periodStarts.collectAsStateWithLifecycle()
     var showCycleTracker by remember { mutableStateOf(false) }
+    var showIllnessDetail by remember { mutableStateOf(false) }
     val live by viewModel.live.collectAsStateWithLifecycle()
     // The in-flight manual workout (single source of truth, survives an app kill via rehydration), so the
     // indicator card auto-appears/clears off this alone. Null↔non-null + the start drive the card; the
@@ -1671,6 +1674,8 @@ fun TodayScreen(
                         (cycleOptInApplies(profileStore.sex) || cycleEnabled || periodStarts.isNotEmpty())
                 TodaySection.JOURNAL ->
                     selectedDayOffset == 0 && journalReminderOn
+                TodaySection.ILLNESS_SCORE -> selectedDayOffset == 0
+                TodaySection.ALCOHOL_READINESS -> selectedDayOffset == 0
                 TodaySection.ADDED_CARDS ->
                     selectedDayOffset == 0 && enabledHostedCards.isNotEmpty()
                 else -> true
@@ -1872,6 +1877,19 @@ fun TodayScreen(
                             HeroMetricRows(day = displayMetric, carriedDay = lastScoredRecoveryDay,
                                            vitalsDay = lastVitalsDay, onOpenMetric = onOpenMetric)
                         }
+                        // The always-visible illness score (0–100 + last 7 days), today only (gated at the loop
+                        // level). Twin of iOS LiquidTodayView's `.illnessScore` arm.
+                        TodaySection.ILLNESS_SCORE -> IllnessScoreTile(
+                            summary = IllnessScoreSummary.from(v5Signals),
+                            onOpen = { showIllnessDetail = true },
+                            modifier = Modifier.staggeredAppear(stagger),
+                        )
+                        // "How ready is my body for a drink tonight?", today only (gated at the loop level).
+                        // Twin of iOS LiquidTodayView's `.alcoholReadiness` arm.
+                        TodaySection.ALCOHOL_READINESS -> AlcoholReadinessCard(
+                            result = alcoholReadiness,
+                            modifier = Modifier.staggeredAppear(stagger),
+                        )
                         // YOUR CARDS, the user-customisable dashboard (WHOOP "My Dashboard"). Hydration is
                         // hidden when its tracking is OFF (the editor still offers it, so the choice
                         // persists). Per-field carried-day fallbacks (#543) stop rollover "No Data" blanks.
@@ -1977,6 +1995,14 @@ fun TodayScreen(
                 modifier = Modifier.align(Alignment.TopCenter),
             )
         }
+    }
+
+    if (showIllnessDetail) {
+        IllnessScoreDetailSheet(
+            signals = v5Signals,
+            dayKeys = days.map { it.day },
+            onDismiss = { showIllnessDetail = false },
+        )
     }
 
     if (showCycleTracker) {
@@ -4521,7 +4547,9 @@ private fun dashboardCardValue(
             // seed the 30-day RHR/HRV baseline StressScreen reads, the front card has no number to show. The
             // old `?: NO_DATA` rendered a bare dash that read like a broken card; show the honest calibrating
             // state instead, matching the owner's reply on #706 and the StressScreen empty/calibrating copy.
-            stress?.let { it.roundToInt().toString() } ?: STRESS_CALIBRATING
+            // One decimal through the same formatter as StressScreen, so the card and the screen it opens
+            // print the same 0-3 value (a 1.5 rounded to "2" here read as a different score).
+            stress?.let { StressTrace.formatLevel(it) } ?: STRESS_CALIBRATING
         DashboardCard.FITNESS_AGE ->
             // Carries the bound symbol the Health hero uses (#2173), so a floored reading does not read
             // as an exact one here and as a bounded one there.

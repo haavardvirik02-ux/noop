@@ -1500,17 +1500,22 @@ private struct SkinTempSection: View {
         VStack(alignment: .leading, spacing: NoopMetrics.gap) {
             SectionHeader("Skin temperature", overline: "From your nightly sensor")
 
-            // 1. Illness heads-up — only when the engine returned something worth surfacing.
+            // 1. Illness score — always shown (a learning state until the baseline is trusted), so a
+            // creeping score is visible before the engine raises.
+            IllnessScoreCard(summary: IllnessScoreSummary(result: model.illnessSignal,
+                                                          trend: model.illnessTrend))
+
+            // 2. Illness heads-up — only when the engine returned something worth surfacing.
             if let illness = model.illnessSignal, illness.level != .quiet {
                 HeadsUpCard(result: illness, distance: model.illnessDistance)
             }
 
-            // 2. Body clock — shows nil-state copy via the engine's own confidence handling.
+            // 3. Body clock — shows nil-state copy via the engine's own confidence handling.
             if let phase = model.circadianPhase {
                 BodyClockCard(estimate: phase)
             }
 
-            // 3. Cycle awareness: opt-in, and gated on profile sex (#801). Cycle phase is derived
+            // 4. Cycle awareness: opt-in, and gated on profile sex (#801). Cycle phase is derived
             // from the menstrual temperature shift, so the opt-in is only offered to profiles it can
             // apply to (female / nonbinary); it is NOT rendered for male profiles. If a profile that
             // previously enabled it later switches to male, we still honour the existing awareness card

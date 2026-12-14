@@ -1954,6 +1954,14 @@ struct TodayView: View {
             heartRateTrendSection
         case .recoveryVitals:
             recoveryVitalsSection
+        case .illnessScore:
+            if selectedDayOffset == 0 {
+                IllnessScoreHomeSection()
+            }
+        case .alcoholReadiness:
+            if selectedDayOffset == 0 {
+                AlcoholReadinessHomeSection()
+            }
         case .yourCards:
             yourCardsSection
         case .menstrualCycle:
@@ -2771,7 +2779,9 @@ struct TodayView: View {
             // the 30-day RHR/HRV baseline StressView reads, there's no number to show. A bare ", " read like a
             // broken card; show the honest calibrating state instead, matching StressView's empty/calibrating
             // copy and the owner's reply on #706.
-            return stressToday.map { "\(Int($0.rounded()))" } ?? Self.calibratingPlaceholder
+            // One decimal through the same formatter as Stress detail, so the card and the screen it opens
+            // print the same 0-3 value (a 1.5 rounded to "2" here read as a different score).
+            return stressToday.map { StressTrace.formatLevel($0) } ?? Self.calibratingPlaceholder
         case .fitnessAge:
             // Bound symbol as on the Health hero (#2173).
             return withUnit(fitnessAgeToday.map { "\(fitnessAgeBoundSymbol($0))\(Int($0.rounded()))" } ?? "—")

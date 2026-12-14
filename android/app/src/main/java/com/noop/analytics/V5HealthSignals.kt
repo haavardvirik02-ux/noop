@@ -43,6 +43,13 @@ object V5HealthSignals {
         val illnessDistance: IllnessDistance.Result?,
         /** True once an HRV or resting-HR baseline can honestly gate an illness heads-up. */
         val baselineTrusted: Boolean,
+        /**
+         * The same engine's score for each of the last [IllnessScoreTrend.window] days (oldest → newest,
+         * today last), each evaluated only on the history up to that day plus that day's confounder
+         * context. Backs the always-visible illness score card; null = too little history that day.
+         * Twin of AppModel.illnessTrend.
+         */
+        val illnessTrend: List<Double?> = emptyList(),
     )
 
     /**
@@ -56,22 +63,15 @@ object V5HealthSignals {
         cycleOptedIn: Boolean,
         loggedPeriodStarts: List<String> = emptyList(),
         journalContext: IllnessSignalEngine.Context = IllnessSignalEngine.Context(),
+        trendJournalContext: (List<DailyMetric>) -> IllnessSignalEngine.Context = { journalContext },
         habitualWakeHour: Double = 7.0,
         activityBins: List<CircadianEngine.ActivityBin> = emptyList(),
         daysObserved: Int = 0,
     ): Snapshot {
-        // #2131: trust belongs to a SIGNAL, not to a row. Counting rows with any vital let fourteen
-        // unrelated or mixed measurements lend confidence to an HRV/RHR illness claim even though no
-        // one baseline had fourteen observations. Use the same trailing window zAgainst uses for the
-        // newest night and mirror iOS's illness gate: a trusted RHR OR HRV baseline may raise. Keep the
-        // cycle classifier's existing availability gate separate so this illness fix cannot change it.
+        // Keep the cycle classifier's availability gate separate from the illness trust gate
+        // ([illnessBaselineTrusted], #2131) so the illness fix cannot change it.
         val cycleBaselineUsable = days.count { hasAnyVital(it) } >= MIN_BASELINE_NIGHTS
-        val baselineWindow = days.dropLast(1).takeLast(BASELINE_WINDOW).filter { hasAnyVital(it) }
-        val rhrBaselineTrusted =
-            baselineWindow.count { it.restingHr != null } >= MIN_BASELINE_NIGHTS
-        val hrvBaselineTrusted =
-            baselineWindow.count { it.avgHrv != null } >= MIN_BASELINE_NIGHTS
-        val baselineTrusted = rhrBaselineTrusted || hrvBaselineTrusted
+        val baselineTrusted = illnessBaselineTrusted(days)
 
         // ── Per-night z-scores against each signal's trailing rolling baseline ──
         val nights = ArrayList<CyclePhaseEngine.Night>(days.size)
@@ -105,6 +105,60 @@ object V5HealthSignals {
         }
 
         // ── Illness heads-up (confounder-suppressed) ──
+        val (illness, illnessDistance) = illnessAt(days, nights, journalContext, baselineTrusted)
+
+        // ── Illness score trend: the same evaluation for each earlier day, on its own history only ──
+        val trendWindow = minOf(IllnessScoreTrend.window, days.size)
+        val illnessTrend = (trendWindow - 1 downTo 0).map { back ->
+            if (back == 0) return@map illness.score
+            val history = days.subList(0, days.size - back)
+            if (history.size < MIN_BASELINE_NIGHTS) return@map null
+            illnessAt(history, nights.subList(0, history.size), trendJournalContext(history),
+                illnessBaselineTrusted(history)).first.score
+        }
+
+        // ── Body clock (#852): the caller pools HR by local hour into [activityBins] — the same
+        //    activity proxy the Swift twin uses in AppModel.computeCircadianPhase, which has shipped
+        //    this card on iOS/macOS all along. Android had the engine, the tests and the card, and only
+        //    ever lacked these twenty lines of input, behind a comment claiming the data did not exist.
+        //
+        //    Under six populated hours is too thin to fit, so it stays null and HealthScreen's `?.let`
+        //    skips the card — no fabricated estimate. Both parameters default, so every existing caller
+        //    is byte-identical. ──
+        val bodyClock: CircadianEngine.PhaseEstimate? =
+            if (activityBins.size >= MIN_CIRCADIAN_BINS) {
+                CircadianEngine.estimatePhase(activityBins, daysObserved, habitualWakeHour)
+            } else {
+                null
+            }
+
+        return Snapshot(cycle = cycle, bodyClock = bodyClock, illness = illness,
+            illnessDistance = illnessDistance, baselineTrusted = baselineTrusted, illnessTrend = illnessTrend)
+    }
+
+    /**
+     * #2131: trust belongs to a SIGNAL, not to a row. Counting rows with any vital let fourteen
+     * unrelated or mixed measurements lend confidence to an HRV/RHR illness claim even though no
+     * one baseline had fourteen observations. Use the same trailing window zAgainst uses for the
+     * newest night and mirror iOS's illness gate: a trusted RHR OR HRV baseline may raise.
+     */
+    private fun illnessBaselineTrusted(days: List<DailyMetric>): Boolean {
+        val baselineWindow = days.dropLast(1).takeLast(BASELINE_WINDOW).filter { hasAnyVital(it) }
+        val rhrBaselineTrusted =
+            baselineWindow.count { it.restingHr != null } >= MIN_BASELINE_NIGHTS
+        val hrvBaselineTrusted =
+            baselineWindow.count { it.avgHrv != null } >= MIN_BASELINE_NIGHTS
+        return rhrBaselineTrusted || hrvBaselineTrusted
+    }
+
+    /** One illness evaluation for the newest of [days] ([nights] is the per-night z list for the same
+     *  rows, each z-scored against only its own trailing window). */
+    private fun illnessAt(
+        days: List<DailyMetric>,
+        nights: List<CyclePhaseEngine.Night>,
+        journalContext: IllnessSignalEngine.Context,
+        baselineTrusted: Boolean,
+    ): Pair<IllnessSignalEngine.Result, IllnessDistance.Result?> {
         val latest = nights.lastOrNull()
         val firedLabels = HashMap<String, String>()
         latest?.rhrZ?.let { if (it >= IllnessSignalEngine.signalZThreshold) firedLabels["restingHR"] = "RHR up" }
@@ -143,23 +197,7 @@ object V5HealthSignals {
             correlation = null,
         )
 
-        // ── Body clock (#852): the caller pools HR by local hour into [activityBins] — the same
-        //    activity proxy the Swift twin uses in AppModel.computeCircadianPhase, which has shipped
-        //    this card on iOS/macOS all along. Android had the engine, the tests and the card, and only
-        //    ever lacked these twenty lines of input, behind a comment claiming the data did not exist.
-        //
-        //    Under six populated hours is too thin to fit, so it stays null and HealthScreen's `?.let`
-        //    skips the card — no fabricated estimate. Both parameters default, so every existing caller
-        //    is byte-identical. ──
-        val bodyClock: CircadianEngine.PhaseEstimate? =
-            if (activityBins.size >= MIN_CIRCADIAN_BINS) {
-                CircadianEngine.estimatePhase(activityBins, daysObserved, habitualWakeHour)
-            } else {
-                null
-            }
-
-        return Snapshot(cycle = cycle, bodyClock = bodyClock, illness = illness,
-            illnessDistance = illnessDistance, baselineTrusted = baselineTrusted)
+        return illness to illnessDistance
     }
 
     /** Populated local hours needed before a cosinor fit is worth attempting. Mirrors the Swift

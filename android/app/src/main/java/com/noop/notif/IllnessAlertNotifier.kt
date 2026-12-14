@@ -30,6 +30,20 @@ internal object IllnessAlertPolicy {
         lastNotifiedDay: String?,
         today: String,
     ): Boolean = alert != null && previouslyRaised == false && lastNotifiedDay != today
+
+    /**
+     * The early "signals are creeping up" nudge: only on a genuine transition INTO the engine's mild
+     * level (persisted edge, same #2586 reasoning), at most once a day, and never on a day the raised
+     * alert already went out. Twin of the Swift `IllnessNotifier.shouldNotifyEarly`.
+     */
+    fun shouldNotifyEarly(
+        mild: Boolean,
+        enabled: Boolean,
+        previouslyMild: Boolean?,
+        lastEarlyDay: String?,
+        lastRaisedDay: String?,
+        today: String,
+    ): Boolean = enabled && mild && previouslyMild == false && lastEarlyDay != today && lastRaisedDay != today
 }
 
 /**
@@ -41,6 +55,7 @@ internal object IllnessAlertPolicy {
 object IllnessAlertNotifier {
     private const val CHANNEL_ID = "noop_illness_watch"
     private const val NOTIF_ID = 4202   // 4201 is the ongoing connection notification
+    private const val EARLY_NOTIF_ID = 4220 // the illness early nudge; 4202 is the raised alert
 
     /** The watch averages the last two stored wake-days, so name both while either can keep it raised. */
     fun withWindow(context: Context, alert: String, days: List<DailyMetric>): String {
@@ -91,6 +106,44 @@ object IllnessAlertNotifier {
                 .build()
             NotificationManagerCompat.from(context).notify(NOTIF_ID, n)
             NoopPrefs.setIllnessLastNotifiedDay(context, today)
+        }
+    }
+
+    /**
+     * Early nudge for the engine's mild level (score in the elevated band, two or more signals up,
+     * nothing logged that explains it), so there is time to ease off before it climbs. Call on EVERY
+     * evaluation, including with the watch off, so the persisted edge records every change.
+     */
+    @SuppressLint("MissingPermission") // guarded by areNotificationsEnabled() + runCatching
+    fun onEarlyEvaluated(context: Context, mild: Boolean, enabled: Boolean, message: String) {
+        val today = java.time.LocalDate.now().toString()
+        val wasMild = NoopPrefs.illnessWasMild(context)
+        val notify = IllnessAlertPolicy.shouldNotifyEarly(
+            mild, enabled, wasMild, NoopPrefs.illnessLastEarlyDay(context),
+            NoopPrefs.illnessLastNotifiedDay(context), today,
+        )
+        if (wasMild != mild) NoopPrefs.setIllnessWasMild(context, mild)
+        if (!notify) return
+        runCatching {
+            if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+            ensureChannel(context)
+            val openApp = PendingIntent.getActivity(
+                context, 3,
+                appLaunchIntent(context),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            val n = NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_stat_heart)
+                .setContentTitle(context.getString(R.string.illness_early_title))
+                .setContentText(message)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+                .setContentIntent(openApp)
+                .setAutoCancel(true)
+                .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .build()
+            NotificationManagerCompat.from(context).notify(EARLY_NOTIF_ID, n)
+            NoopPrefs.setIllnessLastEarlyDay(context, today)
         }
     }
 

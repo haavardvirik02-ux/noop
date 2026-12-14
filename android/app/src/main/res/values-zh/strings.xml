@@ -2830,4 +2830,45 @@
     <string name="raw_diag_ecg_probe_running">此腕带上可能仍在采集。结论会写入 strap log。</string>
     <string name="today_customize_live_session_availability">在设置中启用Live Sessions 实时记录或有正在进行的训练时，今天会显示此部分。</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">自定义「今天」页面、任何应用都能读取的心率，以及意大利语</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">患病指数</string>
+    <string name="illness_score_title">患病指数</string>
+    <string name="illness_score_last_7_days">过去 7 天</string>
+    <string name="illness_score_band_learning">学习中</string>
+    <string name="illness_score_band_low">低</string>
+    <string name="illness_score_band_elevated">偏高</string>
+    <string name="illness_score_band_high">高</string>
+    <string name="illness_score_rising">上升</string>
+    <string name="illness_score_steady">平稳</string>
+    <string name="illness_score_falling">下降</string>
+    <string name="illness_score_advice_learning">仍在学习你的基线。该指数大约需要 14 晚的数据。</string>
+    <string name="illness_score_advice_low">你的各项信号处于正常范围。</string>
+    <string name="illness_score_advice_elevated">各项信号正在缓慢上升。轻松一点、多睡一会儿、多补水，有助于避免情况加重。</string>
+    <string name="illness_score_advice_high">多项信号明显高于你的基线。今天不妨好好休息。</string>
+    <string name="illness_score_explainer">你的静息心率、HRV、皮肤温度和呼吸偏离自身基线的程度，按疾病通常推动它们的方向计算。设备端估算，不是诊断，也不是概率。</string>
+    <string name="illness_score_out_of_100">%1$d/100</string>
+    <string name="illness_early_title">信号正在上升</string>
+    <string name="illness_score_open_details">打开患病指数详情</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">饮酒准备度</string>
+    <string name="drink_readiness_title">饮酒准备度</string>
+    <string name="drink_readiness_ready">就绪</string>
+    <string name="drink_readiness_go_easy">适量为宜</string>
+    <string name="drink_readiness_skip">今晚最好不喝</string>
+    <string name="drink_readiness_advice_ready">你的身体状态不错，今晚可以喝一杯。</string>
+    <string name="drink_readiness_advice_go_easy">今天身体有些异常。如果要喝，请少喝。</string>
+    <string name="drink_readiness_advice_skip">你的身体已经承受压力。今晚最好不要喝。</string>
+    <string name="drink_readiness_advice_learning">大约需要一周的夜间数据来了解你的常态。</string>
+    <string name="drink_readiness_reason_recovering">仍在从上次饮酒中恢复</string>
+    <string name="drink_readiness_reason_illness_high">患病指数偏高</string>
+    <string name="drink_readiness_reason_illness_elevated">患病指数有所升高</string>
+    <string name="drink_readiness_reason_hrv_low">HRV 低于你的常态</string>
+    <string name="drink_readiness_reason_hrv_very_low">HRV 明显低于你的常态</string>
+    <string name="drink_readiness_reason_rhr_high">静息心率高于你的常态</string>
+    <string name="drink_readiness_reason_rhr_very_high">静息心率明显高于你的常态</string>
+    <string name="drink_readiness_reason_recent">最近 3 天中有 %1$d 天饮酒</string>
+    <string name="drink_readiness_typical_recovery">饮酒后你通常需要大约 %1$d 晚才能恢复正常。</string>
+    <string name="drink_readiness_footer">基于你的 HRV、静息心率、患病指数和记录的饮酒情况。仅为经验参考，并非医疗建议。</string>
 </resources>

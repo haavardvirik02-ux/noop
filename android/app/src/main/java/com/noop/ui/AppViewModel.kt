@@ -12,6 +12,9 @@ import com.noop.alarm.WindDownStore
 import com.noop.analytics.AnalyticsEngine
 import com.noop.analytics.Baselines
 import com.noop.analytics.ChargeBaselines
+import com.noop.analytics.AlcoholReadiness
+import com.noop.analytics.AlcoholRecovery
+import com.noop.analytics.IllnessScoreTrend
 import com.noop.analytics.IllnessSignalEngine
 import com.noop.analytics.IllnessWatch
 import com.noop.analytics.IntelligenceEngine
@@ -613,6 +616,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Published engine RESULTS for the Health hub's skin-temp suite (null until the first pass runs). */
     val v5Signals: StateFlow<V5HealthSignals.Snapshot?> = _v5Signals.asStateFlow()
 
+    // "How ready is my body for a drink tonight?" (AlcoholReadiness) — computed in the same pass as the
+    // v5 signals it takes its illness band from. Declared BEFORE init for the same ordering reason.
+    private val _alcoholReadiness = MutableStateFlow<AlcoholReadiness.Result?>(null)
+    /** Drink-readiness result for Today's tile; null until there is enough history for today. */
+    val alcoholReadiness: StateFlow<AlcoholReadiness.Result?> = _alcoholReadiness.asStateFlow()
+
     // Battery alerts (low ≤15% + charge-complete 100%). Opt-OUT, default ON; the actual firing
     // happens in BatteryAlertNotifier off the live-state stream — this flag just gates it (#368).
     private val _batteryAlertsEnabled = MutableStateFlow(NoopPrefs.batteryAlerts(appContext))
@@ -1098,9 +1107,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         cycleOptedIn = _cycleTrackingEnabled.value,
                         loggedPeriodStarts = loggedPeriodStarts,
                         journalContext = illnessJournalContext(days),
+                        trendJournalContext = ::illnessJournalContext,
                         activityBins = lastCircadianBins.first,
                         daysObserved = lastCircadianBins.second,
                     )
+                    refreshAlcoholReadiness(days, _v5Signals.value)
+                    // Early "signals are creeping up" nudge on entering the engine's mild level. Reported on
+                    // every evaluable pass, with the watch on or off, so the persisted edge stays correct
+                    // (the #2586 rule); the watch toggle only decides whether it may post.
+                    val illness = _v5Signals.value?.illness
+                    if (illness != null && days.size >= 14 && days.lastOrNull()?.day == _today.value?.day) {
+                        IllnessAlertNotifier.onEarlyEvaluated(
+                            appContext,
+                            mild = illness.level == IllnessSignalEngine.Level.MILD,
+                            enabled = _illnessWatchEnabled.value,
+                            message = illness.copy,
+                        )
+                    }
                 }
                 // Keep the home-screen widget fresh while the app is open — covers users who turned
                 // the background service off (the service is the widget's heartbeat otherwise).
@@ -2915,6 +2938,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     cycleOptedIn = enabled,
                     loggedPeriodStarts = _periodStarts.value,
                     journalContext = illnessJournalContext(days),
+                    trendJournalContext = ::illnessJournalContext,
                     activityBins = bins.first,
                     daysObserved = bins.second,
                 )
@@ -2982,8 +3006,37 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             cycleOptedIn = _cycleTrackingEnabled.value,
             loggedPeriodStarts = starts,
             journalContext = illnessJournalContext(days),
+            trendJournalContext = ::illnessJournalContext,
             activityBins = bins.first,
             daysObserved = bins.second,
+        )
+    }
+
+    /**
+     * Recompute drink readiness from the cached history, the logged alcohol days (imported WHOOP journal +
+     * the native one, as Insights reads them) and today's illness band (none below 14 nights, matching the
+     * iOS AppModel). Needs a newest row that is today, else null. Twin of AppModel's alcoholReadiness.
+     */
+    private suspend fun refreshAlcoholReadiness(days: List<DailyMetric>, signals: V5HealthSignals.Snapshot?) {
+        // Only today's row needs to exist: AlcoholReadiness gates on its own ~7-night baseline, and an
+        // illness score still learning (under 14 nights) contributes no input rather than blocking it.
+        if (days.isEmpty() || days.lastOrNull()?.day != _today.value?.day) {
+            _alcoholReadiness.value = null
+            return
+        }
+        val history = days.takeLast(ALCOHOL_HISTORY_DAYS)
+        val from = history.first().day
+        val entries = repository.journal("my-whoop", from, "9999-12-31") +
+            repository.journal(JOURNAL_DEVICE_ID, from, "9999-12-31")
+        val drinkDays = entries
+            .filter { it.answeredYes && AlcoholRecovery.isAlcoholQuestion(it.question) }
+            .map { it.day }
+            .toSet()
+        _alcoholReadiness.value = AlcoholReadiness.evaluate(
+            nights = history.map { AlcoholRecovery.Night(it.day, it.avgHrv, it.restingHr?.toDouble()) },
+            drinkDays = drinkDays,
+            illnessBand = signals?.takeIf { days.size >= 14 }
+                ?.let { IllnessScoreTrend.band(it.illness.score, it.baselineTrusted) },
         )
     }
 
@@ -3228,6 +3281,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private companion object {
+        /** Days of history (nights + journal) drink readiness reads; twin of AppModel.alcoholHistoryDays. */
+        const val ALCOHOL_HISTORY_DAYS = 120
         /** Grace before the first scoring pass, letting the first BLE offload land. */
         const val FIRST_OFFLOAD_GRACE_MS = 6_000L
         /**

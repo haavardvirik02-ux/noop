@@ -495,7 +495,11 @@ private fun SkinTempSuiteSection(
     Column(verticalArrangement = Arrangement.spacedBy(Metrics.gap)) {
         SectionHeader("Skin Temperature", overline = "From your nightly readings")
 
-        // Illness heads-up first when it has something to say (it's the most time-sensitive card).
+        // Illness score, always shown (a learning state until the baseline is trusted), so a creeping
+        // score is visible before the engine raises. Twin of iOS HealthView's IllnessScoreCard.
+        IllnessScoreCard(IllnessScoreSummary.from(signals))
+
+        // Illness heads-up next when it has something to say (it's the most time-sensitive card).
         signals?.illness?.let { illness ->
             if (illness.level != IllnessSignalEngine.Level.QUIET) {
                 HeadsUpCard(result = illness, distance = signals.illnessDistance)

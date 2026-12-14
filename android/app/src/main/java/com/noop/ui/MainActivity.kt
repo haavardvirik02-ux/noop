@@ -1252,6 +1252,32 @@ object NoopPrefs {
         of(context).edit().putBoolean(KEY_ILLNESS_WAS_RAISED, raised).apply()
     }
 
+    /** Last local day (ISO yyyy-MM-dd) the early "signals are creeping up" nudge was posted. Separate
+     *  from [KEY_ILLNESS_LAST_NOTIFIED_DAY] so an early nudge cannot swallow a raised alert that day. */
+    const val KEY_ILLNESS_LAST_EARLY_DAY = "noop.illnessLastEarlyNotifiedDay"
+
+    fun illnessLastEarlyDay(context: Context): String? =
+        of(context).getString(KEY_ILLNESS_LAST_EARLY_DAY, null)
+
+    fun setIllnessLastEarlyDay(context: Context, day: String) {
+        of(context).edit().putString(KEY_ILLNESS_LAST_EARLY_DAY, day).apply()
+    }
+
+    /** Whether the illness engine was at its MILD level at the last evaluation — the persisted edge for
+     *  the early nudge, for the same cold-start reason as [KEY_ILLNESS_WAS_RAISED] (#2586). */
+    const val KEY_ILLNESS_WAS_MILD = "noop.illnessWasMild"
+
+    /** Null means no evaluation has established a previous state yet (not "was clear"). */
+    fun illnessWasMild(context: Context): Boolean? {
+        val prefs = of(context)
+        return if (prefs.contains(KEY_ILLNESS_WAS_MILD))
+            prefs.getBoolean(KEY_ILLNESS_WAS_MILD, false) else null
+    }
+
+    fun setIllnessWasMild(context: Context, mild: Boolean) {
+        of(context).edit().putBoolean(KEY_ILLNESS_WAS_MILD, mild).apply()
+    }
+
     /** Battery alerts, low (≤15%) + charge-complete (100%) strap notifications (#368, thanks @ujix).
      *  Default ON; gated here and behind the OS notification permission. */
     const val KEY_BATTERY_ALERTS = "noop.batteryAlerts"

@@ -2852,4 +2852,45 @@
     <string name="raw_diag_ecg_probe_running">Pode ainda estar a decorrer uma captura nesta pulseira. O veredicto vai para o strap log.</string>
     <string name="today_customize_live_session_availability">Aparece hoje quando as sessões em direto estão ativadas nas Definições ou existe uma sessão ativa.</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">Hoje à sua maneira, frequência cardíaca para qualquer aplicação e italiano</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">Pontuação de doença</string>
+    <string name="illness_score_title">Pontuação de doença</string>
+    <string name="illness_score_last_7_days">Últimos 7 dias</string>
+    <string name="illness_score_band_learning">Aprendizagem</string>
+    <string name="illness_score_band_low">Baixo</string>
+    <string name="illness_score_band_elevated">Elevado</string>
+    <string name="illness_score_band_high">Alto</string>
+    <string name="illness_score_rising">A subir</string>
+    <string name="illness_score_steady">Estável</string>
+    <string name="illness_score_falling">A descer</string>
+    <string name="illness_score_advice_learning">Ainda a aprender a sua referência. A pontuação precisa de cerca de 14 noites de dados.</string>
+    <string name="illness_score_advice_low">Os seus sinais estão no intervalo normal.</string>
+    <string name="illness_score_advice_elevated">Os sinais estão a subir aos poucos. Um dia mais calmo, dormir mais e beber líquidos podem ajudar a que não piore.</string>
+    <string name="illness_score_advice_high">Vários sinais estão bem acima da sua referência. Considere descansar hoje.</string>
+    <string name="illness_score_explainer">Quanto a sua FC em repouso, VFC, temperatura da pele e respiração se afastam da sua própria referência, no sentido em que uma doença costuma empurrá-las. Estimativa no dispositivo, não é um diagnóstico nem uma probabilidade.</string>
+    <string name="illness_score_out_of_100">%1$d em 100</string>
+    <string name="illness_early_title">Os sinais estão a subir</string>
+    <string name="illness_score_open_details">Abre os detalhes da pontuação de doença</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">Prontidão para beber</string>
+    <string name="drink_readiness_title">Prontidão para beber</string>
+    <string name="drink_readiness_ready">Pronto</string>
+    <string name="drink_readiness_go_easy">Com calma</string>
+    <string name="drink_readiness_skip">Hoje é melhor não</string>
+    <string name="drink_readiness_advice_ready">O seu corpo está em boa forma para beber algo esta noite.</string>
+    <string name="drink_readiness_advice_go_easy">Hoje algo não está bem. Se beber, que seja pouco.</string>
+    <string name="drink_readiness_advice_skip">O seu corpo já está sob esforço. Esta noite é melhor não beber.</string>
+    <string name="drink_readiness_advice_learning">Precisa de cerca de uma semana de noites para aprender o seu normal.</string>
+    <string name="drink_readiness_reason_recovering">Ainda a recuperar da última noite com álcool</string>
+    <string name="drink_readiness_reason_illness_high">A pontuação de doença está alta</string>
+    <string name="drink_readiness_reason_illness_elevated">A pontuação de doença está elevada</string>
+    <string name="drink_readiness_reason_hrv_low">A VFC está abaixo do seu normal</string>
+    <string name="drink_readiness_reason_hrv_very_low">A VFC está bem abaixo do seu normal</string>
+    <string name="drink_readiness_reason_rhr_high">A FC em repouso está acima do seu normal</string>
+    <string name="drink_readiness_reason_rhr_very_high">A FC em repouso está bem acima do seu normal</string>
+    <string name="drink_readiness_reason_recent">Bebeu em %1$d dos últimos 3 dias</string>
+    <string name="drink_readiness_typical_recovery">Costuma precisar de cerca de %1$d noites para voltar ao normal depois de beber.</string>
+    <string name="drink_readiness_footer">Com base na sua VFC, FC em repouso, pontuação de doença e bebidas registadas. Uma regra prática, não aconselhamento médico.</string>
 </resources>

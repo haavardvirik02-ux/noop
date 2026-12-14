@@ -30,6 +30,10 @@ enum class TodaySection(val raw: String, @StringRes val titleRes: Int) {
     WORKOUTS("workouts", R.string.today_section_workouts),
     HEART_RATE("heartRate", R.string.today_section_heart_rate),
     RECOVERY_VITALS("recoveryVitals", R.string.today_section_recovery_vitals),
+    /** The always-visible illness score tile (0–100 + 7-day trend), after the vitals it is built from. */
+    ILLNESS_SCORE("illnessScore", R.string.today_section_illness_score),
+    /** "How ready is my body for a drink tonight?" (AlcoholReadiness), next to the illness score it uses. */
+    ALCOHOL_READINESS("alcoholReadiness", R.string.today_section_alcohol_readiness),
     YOUR_CARDS("yourCards", R.string.today_section_your_cards),
     MENSTRUAL_CYCLE("menstrualCycle", R.string.today_section_menstrual_cycle),
     JOURNAL("journal", R.string.today_section_journal),
@@ -45,8 +49,8 @@ enum class TodaySection(val raw: String, @StringRes val titleRes: Int) {
         /** The original, hard-coded section order — the default when the layout isn't customised. The
          *  journal widget (#656) is last by default, where it was first added, above the data-sources card. */
         val defaultOrder: List<TodaySection> = listOf(
-            HERO, LIVE_SESSION, SYNTHESIS, KEY_METRICS, WORKOUTS, HEART_RATE, RECOVERY_VITALS, YOUR_CARDS,
-            MENSTRUAL_CYCLE, JOURNAL, ADDED_CARDS,
+            HERO, LIVE_SESSION, SYNTHESIS, KEY_METRICS, WORKOUTS, HEART_RATE, RECOVERY_VITALS, ILLNESS_SCORE,
+            ALCOHOL_READINESS, YOUR_CARDS, MENSTRUAL_CYCLE, JOURNAL, ADDED_CARDS,
         )
     }
 }

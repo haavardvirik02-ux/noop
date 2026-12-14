@@ -158,6 +158,10 @@ final class AppModel: ObservableObject {
                                              pausedDuration: pausedDuration, now: now)
         }
     }
+    struct IllnessTrendPoint: Equatable {
+        let day: String
+        let score: Double?
+    }
     struct HealthAlert: Equatable {
         let message: IllnessSignalEngine.Message
         let firedSignals: [String]
@@ -172,6 +176,14 @@ final class AppModel: ObservableObject {
     // publishes them here; AppModel exposes them so HealthView / InsightsHubView read a snapshot rather
     // than re-deriving. All opt-in / honest-nil , a nil result means "not enough data / not enabled".
     @Published var illnessSignal: IllnessSignalEngine.Result?
+    /// The same engine's score for each of the last `IllnessScoreTrend.window` days (oldest → newest,
+    /// today last), each evaluated exactly as `illnessSignal` is for today: only history up to that
+    /// day plus that day's journal confounders. Backs the always-visible illness score card. A nil
+    /// score marks a day with too little history to evaluate. Empty = no evaluation yet.
+    @Published var illnessTrend: [IllnessTrendPoint] = []
+    /// "How ready is my body for a drink tonight?" — AlcoholReadiness over the same history and journal
+    /// as the illness score, fed today's illness band. nil until the first evaluation.
+    @Published var alcoholReadiness: AlcoholReadiness.Result?
     /// Parallel Mahalanobis illness-distance read (IllnessDistance), computed on the SAME illness-ward
     /// z-vector as illnessSignal but NEVER gating the alert. The shipped IllnessSignalEngine stays the
     /// sole fire gate; this only surfaces a "how strong" confidence readout in the Heads-Up card when
@@ -1940,27 +1952,73 @@ final class AppModel: ObservableObject {
         return (c.hour ?? 0) * 3600 + (c.minute ?? 0) * 60 + (c.second ?? 0)
     }
 
+    /// The score is computed whenever there is enough history, so the always-visible score card has
+    /// something to show; the Automations toggle (`behavior.illnessWatch`) gates only the banner and the
+    /// notifications, which is all it ever controlled from the user's point of view.
     private func evaluateIllness(_ days: [DailyMetric]) {
-        guard behavior.illnessWatch, days.count >= 14,
-              let latestDay = days.last?.day, latestDay == repo.today?.day else {
-            healthAlert = nil; illnessSignal = nil; illnessDistance = nil; return
+        // Resolve today from the INCOMING history: the `repo.$days` sink fires on willSet, so
+        // `repo.today` (computed from `repo.days`) still describes the previous value here, and on the
+        // first load (empty → loaded) it is nil, which silently discarded every evaluation.
+        let now = Date()
+        let todayDay = Repository.resolveToday(days: days, logicalKey: Repository.logicalDayKey(now),
+                                               localKey: Repository.localDayKey(now))?.day
+        guard let latestDay = days.last?.day, latestDay == todayDay else {
+            healthAlert = nil; illnessSignal = nil; illnessDistance = nil; illnessTrend = []
+            alcoholReadiness = nil; return
+        }
+        // The illness score needs 14 nights; drink readiness needs only its own ~7-night baseline, so it
+        // is still computed below on shorter histories (with no illness input yet).
+        let illnessReady = days.count >= 14
+        if !illnessReady {
+            healthAlert = nil; illnessSignal = nil; illnessDistance = nil; illnessTrend = []
         }
         Task { [weak self] in
             guard let self else { return }
-            // Confounder tags from the recent journal (within the last ~2 days). Read once, off the
-            // engine's hot path , the engine only needs presence flags, not the rows.
-            let recentDays = Set(days.suffix(2).map(\.day))
-            let journal = await self.repo.journalEntries(days: 7)
-            var ctxAlcohol = false, ctxHardWorkout = false, ctxAlreadyUnwell = false
-            for e in journal where e.answeredYes && recentDays.contains(e.day) {
-                let q = e.question.lowercased()
-                if q.contains("alcohol") || q.contains("drink") { ctxAlcohol = true }
-                if q.contains("workout") || q.contains("train") || q.contains("exercise") { ctxHardWorkout = true }
-                if q.contains("sick") || q.contains("ill") || q.contains("unwell") { ctxAlreadyUnwell = true }
+            // Confounder tags per journal day, read once, off the engine's hot path , the engine only
+            // needs presence flags, not the rows. The window also covers the alcohol-readiness history
+            // (its baseline + several past drinking episodes), well beyond every trend day's ~2-day window.
+            let journal = await self.repo.journalEntries(days: Self.alcoholHistoryDays)
+            var confounders: [String: IllnessConfounders] = [:]
+            var drinkDays = Set<String>()
+            for e in journal where e.answeredYes && AlcoholRecovery.isAlcoholQuestion(e.question) {
+                drinkDays.insert(e.day)
             }
-            self.applyIllnessSignal(days, alcohol: ctxAlcohol, hardOrLateWorkout: ctxHardWorkout,
-                                    alreadyUnwell: ctxAlreadyUnwell)
+            for e in journal where e.answeredYes {
+                let q = e.question.lowercased()
+                var c = confounders[e.day] ?? IllnessConfounders()
+                if q.contains("alcohol") || q.contains("drink") { c.alcohol = true }
+                if q.contains("workout") || q.contains("train") || q.contains("exercise") { c.hardOrLateWorkout = true }
+                if q.contains("sick") || q.contains("ill") || q.contains("unwell") { c.alreadyUnwell = true }
+                confounders[e.day] = c
+            }
+            if illnessReady {
+                self.applyIllnessSignal(days, confounders: confounders, drinkDays: drinkDays)
+            } else if days.last?.day == self.repo.days.last?.day {
+                self.updateAlcoholReadiness(days, drinkDays: drinkDays, illnessBand: nil)
+            }
         }
+    }
+
+    /// Publish drink readiness for `days` (newest = today). `illnessBand` nil = no illness input yet.
+    private func updateAlcoholReadiness(_ days: [DailyMetric], drinkDays: Set<String>,
+                                        illnessBand: IllnessScoreTrend.Band?) {
+        alcoholReadiness = AlcoholReadiness.evaluate(
+            nights: days.suffix(Self.alcoholHistoryDays).map {
+                AlcoholRecovery.Night(day: $0.day, hrv: $0.avgHrv, restingHR: $0.restingHr.map(Double.init))
+            },
+            drinkDays: drinkDays,
+            illnessBand: illnessBand)
+    }
+
+    /// Days of history (nights + journal) the alcohol-readiness score reads: its 28-night baseline plus
+    /// room for several past drinking episodes to learn the user's own recovery time.
+    static let alcoholHistoryDays = 120
+
+    /// Same-day journal flags that can explain an anomaly away (see `IllnessSignalEngine.Context`).
+    private struct IllnessConfounders {
+        var alcohol = false
+        var hardOrLateWorkout = false
+        var alreadyUnwell = false
     }
 
     /// The reader's temperature unit, resolved the way every screen resolves it. AppModel is not a View,
@@ -1974,14 +2032,65 @@ final class AppModel: ObservableObject {
                                             override: d.string(forKey: UnitPrefs.temperatureKey) ?? "")
     }
 
-    /// Run the `IllnessSignalEngine` from the day history + the journal-derived confounder context, then
-    /// publish the result + the semantic `healthAlert` banner payload.
-    private func applyIllnessSignal(_ days: [DailyMetric], alcohol: Bool,
-                                    hardOrLateWorkout: Bool, alreadyUnwell: Bool) {
+    /// Run the `IllnessSignalEngine` for today and each trend day from the day history + the
+    /// journal-derived confounders, then publish the result, the trend, and the semantic `healthAlert`
+    /// banner payload.
+    private func applyIllnessSignal(_ days: [DailyMetric], confounders: [String: IllnessConfounders],
+                                    drinkDays: Set<String>) {
         // A newer day can arrive while the journal read is in flight. Never publish the older
         // task's alert over that day's result.
         guard days.last?.day == repo.days.last?.day, days.last?.day == repo.today?.day else { return }
         let previous = healthAlert
+
+        // Evaluate the history ending at `dayHistory.last` with that window's journal flags.
+        func evaluated(_ dayHistory: [DailyMetric]) -> (IllnessSignalEngine.Result, IllnessDistance.Result?) {
+            let flags = dayHistory.suffix(2).compactMap { confounders[$0.day] }
+            return illnessEvaluation(dayHistory,
+                                     alcohol: flags.contains { $0.alcohol },
+                                     hardOrLateWorkout: flags.contains { $0.hardOrLateWorkout },
+                                     alreadyUnwell: flags.contains { $0.alreadyUnwell })
+        }
+        let (result, distance) = evaluated(days)
+        let window = min(IllnessScoreTrend.window, days.count)
+        let trend: [IllnessTrendPoint] = (0..<window).reversed().map { back in
+            let history = Array(days.dropLast(back))
+            let score = back == 0 ? result.score : (history.count >= 14 ? evaluated(history).0.score : nil)
+            return IllnessTrendPoint(day: history[history.count - 1].day, score: score)
+        }
+        illnessSignal = result
+        illnessDistance = distance
+        illnessTrend = trend
+        let trusted = result.message != .learningBaseline
+        updateAlcoholReadiness(days, drinkDays: drinkDays,
+                               illnessBand: IllnessScoreTrend.band(score: result.score, baselineTrusted: trusted))
+        // The amber banner payload reflects the raised / already-unwell levels only (the calmer levels
+        // surface in the Health hub's Heads-Up card, never as a scary banner). The banner and the
+        // notifications stay behind the Automations toggle; the score card does not.
+        switch behavior.illnessWatch ? result.level : .quiet {
+        case .raised:
+            healthAlert = HealthAlert(message: result.message ?? .raised,
+                                      firedSignals: result.firedSignals)
+        case .alreadyUnwell:
+            healthAlert = HealthAlert(message: result.message ?? .alreadyUnwell,
+                                      firedSignals: result.firedSignals)
+        case .quiet, .mild, .suppressed:
+            healthAlert = nil
+        }
+        if healthAlert != nil, previous == nil {
+            // Notifications retain their established copy contract; Home renders the semantic result.
+            IllnessNotifier.post(result.copy)
+        }
+        // Early nudge on entering the engine's mild level, so there is time to ease off before it climbs.
+        // Reported on every evaluation (even with the watch off) so the persisted edge stays correct.
+        IllnessNotifier.onEarlyEvaluated(mild: result.level == .mild, enabled: behavior.illnessWatch,
+                                         message: result.copy)
+    }
+
+    /// One engine evaluation over `days` (oldest → newest, the evaluated day last): builds the four
+    /// illness-ward z-scores against the personal baseline, the caller-rendered signal labels, and the
+    /// parallel Mahalanobis distance. Pure over its inputs; publishes nothing.
+    private func illnessEvaluation(_ days: [DailyMetric], alcohol: Bool, hardOrLateWorkout: Bool,
+                                   alreadyUnwell: Bool) -> (IllnessSignalEngine.Result, IllnessDistance.Result?) {
         let recent = Array(days.suffix(2))
         let latest = days[days.count - 1]
         let base = Array(days.suffix(31).dropLast(3))    // ~28 days ending 3 days ago
@@ -2033,7 +2142,7 @@ final class AppModel: ObservableObject {
             rmssd: zIfPresent(hrv),       // hrv.zIllnessward is already the NEGATED HRV z
             skinTemp: zIfPresent(skin),
             respiration: zIfPresent(resp))
-        illnessDistance = IllnessDistance.evaluate(features: distanceFeatures, correlation: nil)
+        let distance = IllnessDistance.evaluate(features: distanceFeatures, correlation: nil)
 
         // baselineTrusted: require the HRV/RHR baselines to be trusted before the engine may raise.
         let trusted = (rhr?.1 ?? false) || (hrv?.1 ?? false)
@@ -2072,24 +2181,7 @@ final class AppModel: ObservableObject {
             labels["respiration"] = String(localized: "Respiration up")
         }
 
-        let result = IllnessSignalEngine.evaluate(inputs, context: context, firedLabels: labels)
-        illnessSignal = result
-        // The amber banner payload reflects the raised / already-unwell levels only (the calmer levels
-        // surface in the Health hub's Heads-Up card, never as a scary banner).
-        switch result.level {
-        case .raised:
-            healthAlert = HealthAlert(message: result.message ?? .raised,
-                                      firedSignals: result.firedSignals)
-        case .alreadyUnwell:
-            healthAlert = HealthAlert(message: result.message ?? .alreadyUnwell,
-                                      firedSignals: result.firedSignals)
-        case .quiet, .mild, .suppressed:
-            healthAlert = nil
-        }
-        if healthAlert != nil, previous == nil {
-            // Notifications retain their established copy contract; Home renders the semantic result.
-            IllnessNotifier.post(result.copy)
-        }
+        return (IllnessSignalEngine.evaluate(inputs, context: context, firedLabels: labels), distance)
     }
 
     /// #593: once-a-day "optimal strain reached" nudge. Reads the resolved today-row (the same

@@ -2889,4 +2889,45 @@
     <string name="raw_diag_ecg_probe_running">A capture may still be running on this strap. The verdict goes to the strap log.</string>
     <string name="today_customize_live_session_availability">Appears today when Live Sessions is enabled in Settings or a session is active.</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">Today your way, heart rate any app can read, and Italian</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">Illness score</string>
+    <string name="illness_score_title">Illness score</string>
+    <string name="illness_score_last_7_days">Last 7 days</string>
+    <string name="illness_score_band_learning">Learning</string>
+    <string name="illness_score_band_low">Low</string>
+    <string name="illness_score_band_elevated">Elevated</string>
+    <string name="illness_score_band_high">High</string>
+    <string name="illness_score_rising">Rising</string>
+    <string name="illness_score_steady">Steady</string>
+    <string name="illness_score_falling">Falling</string>
+    <string name="illness_score_advice_learning">Still learning your baseline. The score needs about 14 nights of data.</string>
+    <string name="illness_score_advice_low">Your signals are in their normal range.</string>
+    <string name="illness_score_advice_elevated">Signals are creeping up. An easier day, extra sleep and fluids can help keep it from building.</string>
+    <string name="illness_score_advice_high">Several signals are well above your baseline. Consider resting today.</string>
+    <string name="illness_score_explainer">How far your resting HR, HRV, skin temperature and respiration sit from your own baseline, in the direction illness tends to push them. On-device estimate, not a diagnosis or a probability.</string>
+    <string name="illness_score_out_of_100">%1$d out of 100</string>
+    <string name="illness_early_title">Signals are creeping up</string>
+    <string name="illness_score_open_details">Opens the illness score details</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">Drink readiness</string>
+    <string name="drink_readiness_title">Drink readiness</string>
+    <string name="drink_readiness_ready">Ready</string>
+    <string name="drink_readiness_go_easy">Go easy</string>
+    <string name="drink_readiness_skip">Skip tonight</string>
+    <string name="drink_readiness_advice_ready">Your body is in good shape to handle a drink tonight.</string>
+    <string name="drink_readiness_advice_go_easy">Something is off today. If you drink, keep it light.</string>
+    <string name="drink_readiness_advice_skip">Your body is already under strain. Tonight is a good night to skip it.</string>
+    <string name="drink_readiness_advice_learning">Needs about a week of nights to learn your normal.</string>
+    <string name="drink_readiness_reason_recovering">Still recovering from your last drinking night</string>
+    <string name="drink_readiness_reason_illness_high">Illness score is high</string>
+    <string name="drink_readiness_reason_illness_elevated">Illness score is elevated</string>
+    <string name="drink_readiness_reason_hrv_low">HRV is below your normal</string>
+    <string name="drink_readiness_reason_hrv_very_low">HRV is well below your normal</string>
+    <string name="drink_readiness_reason_rhr_high">Resting heart rate is above your normal</string>
+    <string name="drink_readiness_reason_rhr_very_high">Resting heart rate is well above your normal</string>
+    <string name="drink_readiness_reason_recent">Drank on %1$d of the last 3 days</string>
+    <string name="drink_readiness_typical_recovery">You usually need about %1$d nights to get back to normal after drinking.</string>
+    <string name="drink_readiness_footer">Based on your own HRV, resting heart rate, illness score and logged drinks. A rule of thumb, not medical advice.</string>
 </resources>

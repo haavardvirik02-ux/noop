@@ -334,7 +334,7 @@ struct AutomationsView: View {
                  blurb: String(localized: "Watches your resting HR, HRV, skin temperature and respiration against your own 28-day baseline. On-device and approximate: informational only, not a diagnosis."),
                  active: behavior.illnessWatch) {
             ToggleRow(label: String(localized: "Watch for early-illness signs"),
-                      help: String(localized: "Needs at least 14 days of history. When two or more signals drift together you get a banner on the dashboard and a notification, at most once a day."),
+                      help: String(localized: "Needs at least 14 days of history. You get a gentle notification when signals start creeping up, and a banner on the dashboard plus a notification when two or more climb further. Each at most once a day."),
                       isOn: $behavior.illnessWatch)
                 .onChangeCompat(of: behavior.illnessWatch) { _ in
                     model.reevaluateIllness()

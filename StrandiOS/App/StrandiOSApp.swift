@@ -118,6 +118,12 @@ struct StrandiOSApp: App {
         _liftActivity = State(initialValue: liftActivity)
         // The live heart rate banner makes room only for the Lift Log banner actually on screen, which carries the
         // heart rate itself — not for a sync (`LiveHRBannerLifecycle`).
+        // The workout banner's Stop button (`StopWorkoutIntent`), which iOS runs in this process, launching NOOP in
+        // the background if need be; `init` has rehydrated the workout from its snapshot by then (#529).
+        StopWorkoutIntent.handler = { [weak model] in
+            model?.live.append(log: AppModel.stamped("Live HR banner: Stop pressed, ending the workout"))
+            model?.endWorkout()
+        }
         let liveActivity = LiveActivityController()
         liveActivity.follow(model, standsAside: { [weak liftActivity] in liftActivity?.isShowing == true })
         _liveActivity = State(initialValue: liveActivity)

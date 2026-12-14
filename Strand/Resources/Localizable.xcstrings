@@ -1,6 +1,36 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Drink readiness": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Trinkbereitschaft"}}, "es": {"stringUnit": {"state": "translated", "value": "Preparación para beber"}}, "fr": {"stringUnit": {"state": "translated", "value": "Prêt à boire"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Prontidão para beber"}}, "it": {"stringUnit": {"state": "translated", "value": "Prontezza a bere"}}, "pl": {"stringUnit": {"state": "translated", "value": "Gotowość do picia"}}, "ru": {"stringUnit": {"state": "translated", "value": "Готовность к алкоголю"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "饮酒准备度"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "飲酒準備度"}}}},
+    "Go easy": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Langsam angehen"}}, "es": {"stringUnit": {"state": "translated", "value": "Con calma"}}, "fr": {"stringUnit": {"state": "translated", "value": "Avec modération"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Com calma"}}, "it": {"stringUnit": {"state": "translated", "value": "Vacci piano"}}, "pl": {"stringUnit": {"state": "translated", "value": "Ostrożnie"}}, "ru": {"stringUnit": {"state": "translated", "value": "Полегче"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "适量为宜"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "適量為宜"}}}},
+    "Skip tonight": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Heute besser nicht"}}, "es": {"stringUnit": {"state": "translated", "value": "Mejor hoy no"}}, "fr": {"stringUnit": {"state": "translated", "value": "Mieux vaut éviter ce soir"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Hoje é melhor não"}}, "it": {"stringUnit": {"state": "translated", "value": "Stasera meglio di no"}}, "pl": {"stringUnit": {"state": "translated", "value": "Dziś lepiej odpuść"}}, "ru": {"stringUnit": {"state": "translated", "value": "Сегодня лучше пропустить"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "今晚最好不喝"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "今晚最好不喝"}}}},
+    "Your body is in good shape to handle a drink tonight.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Dein Körper ist heute Abend gut in Form für ein Getränk."}}, "es": {"stringUnit": {"state": "translated", "value": "Tu cuerpo está en buena forma para tomar algo esta noche."}}, "fr": {"stringUnit": {"state": "translated", "value": "Votre corps est en bonne forme pour prendre un verre ce soir."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "O seu corpo está em boa forma para beber algo esta noite."}}, "it": {"stringUnit": {"state": "translated", "value": "Il tuo corpo è in buona forma per bere qualcosa stasera."}}, "pl": {"stringUnit": {"state": "translated", "value": "Twój organizm jest dziś w dobrej formie na drinka."}}, "ru": {"stringUnit": {"state": "translated", "value": "Ваш организм сегодня в хорошей форме для бокала."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "你的身体状态不错，今晚可以喝一杯。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的身體狀態不錯，今晚可以喝一杯。"}}}},
+    "Something is off today. If you drink, keep it light.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Heute stimmt etwas nicht ganz. Wenn du trinkst, dann nur wenig."}}, "es": {"stringUnit": {"state": "translated", "value": "Hoy algo no va del todo bien. Si bebes, que sea poco."}}, "fr": {"stringUnit": {"state": "translated", "value": "Quelque chose cloche aujourd'hui. Si vous buvez, restez léger."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Hoje algo não está bem. Se beber, que seja pouco."}}, "it": {"stringUnit": {"state": "translated", "value": "Oggi qualcosa non va. Se bevi, resta leggero."}}, "pl": {"stringUnit": {"state": "translated", "value": "Dziś coś jest nie tak. Jeśli pijesz, to niewiele."}}, "ru": {"stringUnit": {"state": "translated", "value": "Сегодня что-то не так. Если пьёте, то немного."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "今天身体有些异常。如果要喝，请少喝。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "今天身體有些異常。如果要喝，請少喝。"}}}},
+    "Your body is already under strain. Tonight is a good night to skip it.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Dein Körper ist bereits belastet. Heute Abend lässt du es besser."}}, "es": {"stringUnit": {"state": "translated", "value": "Tu cuerpo ya está bajo presión. Esta noche es mejor no beber."}}, "fr": {"stringUnit": {"state": "translated", "value": "Votre corps est déjà sous tension. Ce soir, mieux vaut s'abstenir."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "O seu corpo já está sob esforço. Esta noite é melhor não beber."}}, "it": {"stringUnit": {"state": "translated", "value": "Il tuo corpo è già sotto sforzo. Stasera è meglio evitare."}}, "pl": {"stringUnit": {"state": "translated", "value": "Twój organizm jest już obciążony. Dziś lepiej sobie odpuścić."}}, "ru": {"stringUnit": {"state": "translated", "value": "Ваш организм уже под нагрузкой. Сегодня лучше воздержаться."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "你的身体已经承受压力。今晚最好不要喝。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的身體已經承受壓力。今晚最好不要喝。"}}}},
+    "Needs about a week of nights to learn your normal.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Braucht etwa eine Woche an Nächten, um deinen Normalwert zu lernen."}}, "es": {"stringUnit": {"state": "translated", "value": "Necesita aproximadamente una semana de noches para conocer tu normalidad."}}, "fr": {"stringUnit": {"state": "translated", "value": "Il faut environ une semaine de nuits pour apprendre votre normale."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Precisa de cerca de uma semana de noites para aprender o seu normal."}}, "it": {"stringUnit": {"state": "translated", "value": "Servono circa una settimana di notti per imparare il tuo normale."}}, "pl": {"stringUnit": {"state": "translated", "value": "Potrzeba około tygodnia nocy, by poznać Twoją normę."}}, "ru": {"stringUnit": {"state": "translated", "value": "Нужна примерно неделя ночей, чтобы узнать вашу норму."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "大约需要一周的夜间数据来了解你的常态。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "大約需要一週的夜間資料來了解你的常態。"}}}},
+    "Still recovering from your last drinking night": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Noch in Erholung vom letzten Abend mit Alkohol"}}, "es": {"stringUnit": {"state": "translated", "value": "Aún recuperándote de la última noche con alcohol"}}, "fr": {"stringUnit": {"state": "translated", "value": "Encore en récupération de votre dernière soirée arrosée"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Ainda a recuperar da última noite com álcool"}}, "it": {"stringUnit": {"state": "translated", "value": "Ancora in recupero dall'ultima serata con alcol"}}, "pl": {"stringUnit": {"state": "translated", "value": "Wciąż regenerujesz się po ostatnim wieczorze z alkoholem"}}, "ru": {"stringUnit": {"state": "translated", "value": "Ещё восстанавливаетесь после последнего вечера с алкоголем"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "仍在从上次饮酒中恢复"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "仍在從上次飲酒中恢復"}}}},
+    "Illness score is high": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Krankheitswert ist hoch"}}, "es": {"stringUnit": {"state": "translated", "value": "La puntuación de enfermedad es alta"}}, "fr": {"stringUnit": {"state": "translated", "value": "Le score de maladie est élevé"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A pontuação de doença está alta"}}, "it": {"stringUnit": {"state": "translated", "value": "Il punteggio malattia è alto"}}, "pl": {"stringUnit": {"state": "translated", "value": "Wskaźnik choroby jest wysoki"}}, "ru": {"stringUnit": {"state": "translated", "value": "Индекс болезни высокий"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "患病指数偏高"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "患病指數偏高"}}}},
+    "Illness score is elevated": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Krankheitswert ist erhöht"}}, "es": {"stringUnit": {"state": "translated", "value": "La puntuación de enfermedad está elevada"}}, "fr": {"stringUnit": {"state": "translated", "value": "Le score de maladie est modéré"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A pontuação de doença está elevada"}}, "it": {"stringUnit": {"state": "translated", "value": "Il punteggio malattia è elevato"}}, "pl": {"stringUnit": {"state": "translated", "value": "Wskaźnik choroby jest podwyższony"}}, "ru": {"stringUnit": {"state": "translated", "value": "Индекс болезни повышен"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "患病指数有所升高"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "患病指數有所升高"}}}},
+    "HRV is below your normal": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "HRV liegt unter deinem Normalwert"}}, "es": {"stringUnit": {"state": "translated", "value": "La VFC está por debajo de lo normal para ti"}}, "fr": {"stringUnit": {"state": "translated", "value": "La VFC est sous votre normale"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A VFC está abaixo do seu normal"}}, "it": {"stringUnit": {"state": "translated", "value": "L'HRV è sotto il tuo normale"}}, "pl": {"stringUnit": {"state": "translated", "value": "HRV jest poniżej Twojej normy"}}, "ru": {"stringUnit": {"state": "translated", "value": "ВСР ниже вашей нормы"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "HRV 低于你的常态"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "HRV 低於你的常態"}}}},
+    "HRV is well below your normal": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "HRV liegt deutlich unter deinem Normalwert"}}, "es": {"stringUnit": {"state": "translated", "value": "La VFC está muy por debajo de lo normal para ti"}}, "fr": {"stringUnit": {"state": "translated", "value": "La VFC est nettement sous votre normale"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A VFC está bem abaixo do seu normal"}}, "it": {"stringUnit": {"state": "translated", "value": "L'HRV è ben sotto il tuo normale"}}, "pl": {"stringUnit": {"state": "translated", "value": "HRV jest wyraźnie poniżej Twojej normy"}}, "ru": {"stringUnit": {"state": "translated", "value": "ВСР значительно ниже вашей нормы"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "HRV 明显低于你的常态"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "HRV 明顯低於你的常態"}}}},
+    "Resting heart rate is above your normal": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Ruhepuls liegt über deinem Normalwert"}}, "es": {"stringUnit": {"state": "translated", "value": "La FC en reposo está por encima de lo normal para ti"}}, "fr": {"stringUnit": {"state": "translated", "value": "La FC au repos est au-dessus de votre normale"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A FC em repouso está acima do seu normal"}}, "it": {"stringUnit": {"state": "translated", "value": "La FC a riposo è sopra il tuo normale"}}, "pl": {"stringUnit": {"state": "translated", "value": "Tętno spoczynkowe jest powyżej Twojej normy"}}, "ru": {"stringUnit": {"state": "translated", "value": "Пульс покоя выше вашей нормы"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "静息心率高于你的常态"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "靜息心率高於你的常態"}}}},
+    "Resting heart rate is well above your normal": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Ruhepuls liegt deutlich über deinem Normalwert"}}, "es": {"stringUnit": {"state": "translated", "value": "La FC en reposo está muy por encima de lo normal para ti"}}, "fr": {"stringUnit": {"state": "translated", "value": "La FC au repos est nettement au-dessus de votre normale"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A FC em repouso está bem acima do seu normal"}}, "it": {"stringUnit": {"state": "translated", "value": "La FC a riposo è ben sopra il tuo normale"}}, "pl": {"stringUnit": {"state": "translated", "value": "Tętno spoczynkowe jest wyraźnie powyżej Twojej normy"}}, "ru": {"stringUnit": {"state": "translated", "value": "Пульс покоя значительно выше вашей нормы"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "静息心率明显高于你的常态"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "靜息心率明顯高於你的常態"}}}},
+    "Drank on %lld of the last 3 days": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "An %lld der letzten 3 Tage getrunken"}}, "es": {"stringUnit": {"state": "translated", "value": "Bebiste %lld de los últimos 3 días"}}, "fr": {"stringUnit": {"state": "translated", "value": "Alcool %lld des 3 derniers jours"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Bebeu em %lld dos últimos 3 dias"}}, "it": {"stringUnit": {"state": "translated", "value": "Hai bevuto %lld degli ultimi 3 giorni"}}, "pl": {"stringUnit": {"state": "translated", "value": "Alkohol w %lld z ostatnich 3 dni"}}, "ru": {"stringUnit": {"state": "translated", "value": "Алкоголь в %lld из последних 3 дней"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "最近 3 天中有 %lld 天饮酒"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "最近 3 天中有 %lld 天飲酒"}}}},
+    "You usually need about %lld nights to get back to normal after drinking.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Du brauchst nach Alkohol meist etwa %lld Nächte, um wieder normal zu sein."}}, "es": {"stringUnit": {"state": "translated", "value": "Sueles necesitar unas %lld noches para volver a la normalidad después de beber."}}, "fr": {"stringUnit": {"state": "translated", "value": "Il vous faut généralement environ %lld nuits pour revenir à la normale après avoir bu."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Costuma precisar de cerca de %lld noites para voltar ao normal depois de beber."}}, "it": {"stringUnit": {"state": "translated", "value": "Di solito ti servono circa %lld notti per tornare alla normalità dopo aver bevuto."}}, "pl": {"stringUnit": {"state": "translated", "value": "Zwykle potrzebujesz około %lld nocy, by wrócić do normy po alkoholu."}}, "ru": {"stringUnit": {"state": "translated", "value": "Обычно вам нужно около %lld ночей, чтобы вернуться в норму после алкоголя."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "饮酒后你通常需要大约 %lld 晚才能恢复正常。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "飲酒後你通常需要大約 %lld 晚才能恢復正常。"}}}},
+    "Based on your own HRV, resting heart rate, illness score and logged drinks. A rule of thumb, not medical advice.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Basierend auf deiner HRV, deinem Ruhepuls, deinem Krankheitswert und deinen erfassten Getränken. Eine Faustregel, kein medizinischer Rat."}}, "es": {"stringUnit": {"state": "translated", "value": "Basado en tu VFC, tu FC en reposo, tu puntuación de enfermedad y las bebidas registradas. Una regla orientativa, no consejo médico."}}, "fr": {"stringUnit": {"state": "translated", "value": "Basé sur votre VFC, votre FC au repos, votre score de maladie et les verres enregistrés. Une règle empirique, pas un avis médical."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Com base na sua VFC, FC em repouso, pontuação de doença e bebidas registadas. Uma regra prática, não aconselhamento médico."}}, "it": {"stringUnit": {"state": "translated", "value": "Basato su HRV, FC a riposo, punteggio malattia e bevute registrate. Una regola pratica, non un consiglio medico."}}, "pl": {"stringUnit": {"state": "translated", "value": "Na podstawie Twojego HRV, tętna spoczynkowego, wskaźnika choroby i zapisanych drinków. Praktyczna wskazówka, nie porada medyczna."}}, "ru": {"stringUnit": {"state": "translated", "value": "На основе вашей ВСР, пульса покоя, индекса болезни и записанных напитков. Ориентир, а не медицинский совет."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "基于你的 HRV、静息心率、患病指数和记录的饮酒情况。仅为经验参考，并非医疗建议。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "基於你的 HRV、靜息心率、患病指數和記錄的飲酒情況。僅為經驗參考，並非醫療建議。"}}}},
+    "Opens the illness score details": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Öffnet die Details zum Krankheitswert"}}, "es": {"stringUnit": {"state": "translated", "value": "Abre los detalles de la puntuación de enfermedad"}}, "fr": {"stringUnit": {"state": "translated", "value": "Ouvre le détail du score de maladie"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Abre os detalhes da pontuação de doença"}}, "it": {"stringUnit": {"state": "translated", "value": "Apre i dettagli del punteggio malattia"}}, "pl": {"stringUnit": {"state": "translated", "value": "Otwiera szczegóły wskaźnika choroby"}}, "ru": {"stringUnit": {"state": "translated", "value": "Открывает подробности индекса болезни"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "打开患病指数详情"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "開啟患病指數詳情"}}}},
+    "Illness score": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Krankheitswert"}}, "es": {"stringUnit": {"state": "translated", "value": "Puntuación de enfermedad"}}, "fr": {"stringUnit": {"state": "translated", "value": "Score de maladie"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Pontuação de doença"}}, "it": {"stringUnit": {"state": "translated", "value": "Punteggio malattia"}}, "pl": {"stringUnit": {"state": "translated", "value": "Wskaźnik choroby"}}, "ru": {"stringUnit": {"state": "translated", "value": "Индекс болезни"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "患病指数"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "患病指數"}}}},
+    "Elevated": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Erhöht"}}, "es": {"stringUnit": {"state": "translated", "value": "Elevado"}}, "fr": {"stringUnit": {"state": "translated", "value": "Modéré"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Elevado"}}, "it": {"stringUnit": {"state": "translated", "value": "Elevato"}}, "pl": {"stringUnit": {"state": "translated", "value": "Podwyższony"}}, "ru": {"stringUnit": {"state": "translated", "value": "Повышен"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "偏高"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "偏高"}}}},
+    "Rising": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Steigend"}}, "es": {"stringUnit": {"state": "translated", "value": "Subiendo"}}, "fr": {"stringUnit": {"state": "translated", "value": "En hausse"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A subir"}}, "it": {"stringUnit": {"state": "translated", "value": "In aumento"}}, "pl": {"stringUnit": {"state": "translated", "value": "Rośnie"}}, "ru": {"stringUnit": {"state": "translated", "value": "Растёт"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "上升"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "上升"}}}},
+    "Falling": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Fallend"}}, "es": {"stringUnit": {"state": "translated", "value": "Bajando"}}, "fr": {"stringUnit": {"state": "translated", "value": "En baisse"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "A descer"}}, "it": {"stringUnit": {"state": "translated", "value": "In calo"}}, "pl": {"stringUnit": {"state": "translated", "value": "Spada"}}, "ru": {"stringUnit": {"state": "translated", "value": "Снижается"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "下降"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "下降"}}}},
+    "%lld out of 100": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "%lld von 100"}}, "es": {"stringUnit": {"state": "translated", "value": "%lld de 100"}}, "fr": {"stringUnit": {"state": "translated", "value": "%lld sur 100"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "%lld em 100"}}, "it": {"stringUnit": {"state": "translated", "value": "%lld su 100"}}, "pl": {"stringUnit": {"state": "translated", "value": "%lld na 100"}}, "ru": {"stringUnit": {"state": "translated", "value": "%lld из 100"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "%lld/100"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "%lld/100"}}}},
+    "Still learning your baseline. The score needs about 14 nights of data.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Deine Basislinie wird noch gelernt. Der Wert braucht etwa 14 Nächte an Daten."}}, "es": {"stringUnit": {"state": "translated", "value": "Todavía aprendiendo tu referencia. La puntuación necesita unas 14 noches de datos."}}, "fr": {"stringUnit": {"state": "translated", "value": "Apprentissage de votre référence en cours. Le score nécessite environ 14 nuits de données."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Ainda a aprender a sua referência. A pontuação precisa de cerca de 14 noites de dados."}}, "it": {"stringUnit": {"state": "translated", "value": "Sto ancora imparando il tuo riferimento. Il punteggio richiede circa 14 notti di dati."}}, "pl": {"stringUnit": {"state": "translated", "value": "Wciąż uczę się Twojej wartości bazowej. Wskaźnik potrzebuje około 14 nocy danych."}}, "ru": {"stringUnit": {"state": "translated", "value": "Ваш базовый уровень ещё изучается. Для индекса нужно около 14 ночей данных."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "仍在学习你的基线。该指数大约需要 14 晚的数据。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "仍在學習你的基線。該指數大約需要 14 晚的資料。"}}}},
+    "Your signals are in their normal range.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Deine Signale liegen im normalen Bereich."}}, "es": {"stringUnit": {"state": "translated", "value": "Tus señales están en su rango normal."}}, "fr": {"stringUnit": {"state": "translated", "value": "Vos signaux sont dans leur plage normale."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Os seus sinais estão no intervalo normal."}}, "it": {"stringUnit": {"state": "translated", "value": "I tuoi segnali sono nel loro intervallo normale."}}, "pl": {"stringUnit": {"state": "translated", "value": "Twoje sygnały są w normalnym zakresie."}}, "ru": {"stringUnit": {"state": "translated", "value": "Ваши показатели в пределах нормы."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "你的各项信号处于正常范围。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的各項訊號處於正常範圍。"}}}},
+    "Signals are creeping up. An easier day, extra sleep and fluids can help keep it from building.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Die Signale steigen langsam. Ein ruhigerer Tag, mehr Schlaf und Flüssigkeit können helfen, dass es nicht mehr wird."}}, "es": {"stringUnit": {"state": "translated", "value": "Las señales están subiendo poco a poco. Un día más tranquilo, dormir más y beber líquidos pueden ayudar a que no vaya a más."}}, "fr": {"stringUnit": {"state": "translated", "value": "Les signaux augmentent doucement. Une journée plus calme, plus de sommeil et une bonne hydratation peuvent éviter que cela s'aggrave."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Os sinais estão a subir aos poucos. Um dia mais calmo, dormir mais e beber líquidos podem ajudar a que não piore."}}, "it": {"stringUnit": {"state": "translated", "value": "I segnali stanno salendo. Una giornata più tranquilla, più sonno e liquidi possono aiutare a non farli aumentare."}}, "pl": {"stringUnit": {"state": "translated", "value": "Sygnały powoli rosną. Spokojniejszy dzień, więcej snu i płynów mogą pomóc, by się nie nasilały."}}, "ru": {"stringUnit": {"state": "translated", "value": "Показатели понемногу растут. Более спокойный день, больше сна и жидкости помогут не дать этому усилиться."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "各项信号正在缓慢上升。轻松一点、多睡一会儿、多补水，有助于避免情况加重。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "各項訊號正在緩慢上升。輕鬆一點、多睡一會兒、多補水，有助於避免情況加重。"}}}},
+    "Several signals are well above your baseline. Consider resting today.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Mehrere Signale liegen deutlich über deiner Basislinie. Überlege, dich heute auszuruhen."}}, "es": {"stringUnit": {"state": "translated", "value": "Varias señales están muy por encima de tu referencia. Considera descansar hoy."}}, "fr": {"stringUnit": {"state": "translated", "value": "Plusieurs signaux sont nettement au-dessus de votre référence. Envisagez de vous reposer aujourd'hui."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Vários sinais estão bem acima da sua referência. Considere descansar hoje."}}, "it": {"stringUnit": {"state": "translated", "value": "Diversi segnali sono ben al di sopra del tuo riferimento. Valuta di riposare oggi."}}, "pl": {"stringUnit": {"state": "translated", "value": "Kilka sygnałów jest wyraźnie powyżej Twojej wartości bazowej. Rozważ dziś odpoczynek."}}, "ru": {"stringUnit": {"state": "translated", "value": "Несколько показателей заметно выше вашего базового уровня. Подумайте об отдыхе сегодня."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "多项信号明显高于你的基线。今天不妨好好休息。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "多項訊號明顯高於你的基線。今天不妨好好休息。"}}}},
+    "How far your resting HR, HRV, skin temperature and respiration sit from your own baseline, in the direction illness tends to push them. On-device estimate, not a diagnosis or a probability.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Wie weit Ruhepuls, HRV, Hauttemperatur und Atmung von deiner eigenen Basislinie abweichen, in die Richtung, in die Krankheit sie typischerweise verschiebt. Schätzung auf dem Gerät, keine Diagnose und keine Wahrscheinlichkeit."}}, "es": {"stringUnit": {"state": "translated", "value": "Cuánto se alejan tu FC en reposo, VFC, temperatura de la piel y respiración de tu propia referencia, en la dirección en que suele moverlas una enfermedad. Estimación en el dispositivo, no un diagnóstico ni una probabilidad."}}, "fr": {"stringUnit": {"state": "translated", "value": "L'écart de votre FC au repos, de votre VFC, de votre température cutanée et de votre respiration par rapport à votre propre référence, dans le sens où une maladie les pousse généralement. Estimation sur l'appareil, ni un diagnostic ni une probabilité."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Quanto a sua FC em repouso, VFC, temperatura da pele e respiração se afastam da sua própria referência, no sentido em que uma doença costuma empurrá-las. Estimativa no dispositivo, não é um diagnóstico nem uma probabilidade."}}, "it": {"stringUnit": {"state": "translated", "value": "Quanto FC a riposo, HRV, temperatura cutanea e respirazione si discostano dal tuo riferimento, nella direzione in cui una malattia tende a spingerle. Stima sul dispositivo, non una diagnosi né una probabilità."}}, "pl": {"stringUnit": {"state": "translated", "value": "Jak daleko tętno spoczynkowe, HRV, temperatura skóry i oddech odbiegają od Twojej wartości bazowej, w kierunku, w którym zwykle przesuwa je choroba. Szacunek na urządzeniu, nie diagnoza ani prawdopodobieństwo."}}, "ru": {"stringUnit": {"state": "translated", "value": "Насколько пульс покоя, ВСР, температура кожи и дыхание отклоняются от вашего базового уровня в ту сторону, куда их обычно смещает болезнь. Оценка на устройстве, не диагноз и не вероятность."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "你的静息心率、HRV、皮肤温度和呼吸偏离自身基线的程度，按疾病通常推动它们的方向计算。设备端估算，不是诊断，也不是概率。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "你的靜息心率、HRV、皮膚溫度和呼吸偏離自身基線的程度，按疾病通常推動它們的方向計算。裝置端估算，不是診斷，也不是機率。"}}}},
+    "Signals are creeping up": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Die Signale steigen langsam"}}, "es": {"stringUnit": {"state": "translated", "value": "Las señales están subiendo"}}, "fr": {"stringUnit": {"state": "translated", "value": "Les signaux augmentent"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Os sinais estão a subir"}}, "it": {"stringUnit": {"state": "translated", "value": "I segnali stanno salendo"}}, "pl": {"stringUnit": {"state": "translated", "value": "Sygnały powoli rosną"}}, "ru": {"stringUnit": {"state": "translated", "value": "Показатели растут"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "信号正在上升"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "訊號正在上升"}}}},
+    "Needs at least 14 days of history. You get a gentle notification when signals start creeping up, and a banner on the dashboard plus a notification when two or more climb further. Each at most once a day.": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Benötigt mindestens 14 Tage Verlauf. Du bekommst einen sanften Hinweis, wenn Signale langsam steigen, und ein Banner im Dashboard plus eine Benachrichtigung, wenn zwei oder mehr weiter steigen. Jeweils höchstens einmal am Tag."}}, "es": {"stringUnit": {"state": "translated", "value": "Necesita al menos 14 días de historial. Recibes un aviso suave cuando las señales empiezan a subir, y un banner en el panel más una notificación cuando dos o más suben aún más. Cada uno como máximo una vez al día."}}, "fr": {"stringUnit": {"state": "translated", "value": "Nécessite au moins 14 jours d'historique. Vous recevez une notification discrète quand les signaux commencent à augmenter, puis une bannière sur le tableau de bord et une notification si deux ou plus continuent de monter. Chacune au plus une fois par jour."}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Precisa de pelo menos 14 dias de histórico. Recebe uma notificação suave quando os sinais começam a subir, e um banner no painel mais uma notificação quando dois ou mais sobem ainda mais. Cada uma no máximo uma vez por dia."}}, "it": {"stringUnit": {"state": "translated", "value": "Richiede almeno 14 giorni di storico. Ricevi una notifica leggera quando i segnali iniziano a salire, e un banner nella dashboard più una notifica quando due o più salgono ancora. Ciascuna al massimo una volta al giorno."}}, "pl": {"stringUnit": {"state": "translated", "value": "Wymaga co najmniej 14 dni historii. Dostajesz delikatne powiadomienie, gdy sygnały zaczynają rosnąć, oraz baner na pulpicie i powiadomienie, gdy dwa lub więcej rosną dalej. Każde najwyżej raz dziennie."}}, "ru": {"stringUnit": {"state": "translated", "value": "Нужно не менее 14 дней истории. Вы получите мягкое уведомление, когда показатели начнут расти, а баннер на главном экране и уведомление — когда два или более вырастут сильнее. Каждое не чаще раза в день."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "至少需要 14 天的历史数据。信号开始上升时会收到一条温和的通知；当两项或更多信号继续升高时，会在仪表盘显示横幅并发送通知。每种每天最多一次。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "至少需要 14 天的歷史資料。訊號開始上升時會收到一則溫和的通知；當兩項或更多訊號繼續升高時，會在儀表板顯示橫幅並傳送通知。每種每天最多一次。"}}}},
     "Move, relative to tonight": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Move, relative to tonight"}}, "de": {"stringUnit": {"state": "translated", "value": "Bewegung, relativ zu dieser Nacht"}}, "es": {"stringUnit": {"state": "translated", "value": "Movimiento, en relación con esta noche"}}, "fr": {"stringUnit": {"state": "translated", "value": "Mouvement, par rapport à cette nuit"}}, "it": {"stringUnit": {"state": "translated", "value": "Movimento, rispetto a questa notte"}}, "pl": {"stringUnit": {"state": "translated", "value": "Ruch, w odniesieniu do tej nocy"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Movimento, em relação a esta noite"}}, "ru": {"stringUnit": {"state": "translated", "value": "Движение, относительно этой ночи"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "活动，相对于今晚"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "活動，相對於今晚"}}}},
     "Route and GPS distance, without the heart-rate and calorie summary": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Route and GPS distance, without the heart-rate and calorie summary"}}, "de": {"stringUnit": {"state": "translated", "value": "Route und GPS-Distanz, ohne die Herzfrequenz- und Kalorienübersicht"}}, "es": {"stringUnit": {"state": "translated", "value": "Ruta y distancia GPS, sin el resumen de frecuencia cardiaca y calorías"}}, "fr": {"stringUnit": {"state": "translated", "value": "Itinéraire et distance GPS, sans le récapitulatif de fréquence cardiaque et de calories"}}, "it": {"stringUnit": {"state": "translated", "value": "Percorso e distanza GPS, senza il riepilogo di frequenza cardiaca e calorie"}}, "pl": {"stringUnit": {"state": "translated", "value": "Trasa i dystans GPS, bez podsumowania tętna i kalorii"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Rota e distância GPS, sem o resumo de frequência cardíaca e calorias"}}, "ru": {"stringUnit": {"state": "translated", "value": "Маршрут и GPS-дистанция, без сводки пульса и калорий"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "路线和 GPS 距离，不含心率和卡路里摘要"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "路線和 GPS 距離，不含心率和卡路里摘要"}}}},
     "Export Workout Route": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Export Workout Route"}}, "de": {"stringUnit": {"state": "translated", "value": "Trainingsroute exportieren"}}, "es": {"stringUnit": {"state": "translated", "value": "Exportar ruta del entrenamiento"}}, "fr": {"stringUnit": {"state": "translated", "value": "Exporter l’itinéraire de la séance"}}, "it": {"stringUnit": {"state": "translated", "value": "Esporta il percorso dell’allenamento"}}, "pl": {"stringUnit": {"state": "translated", "value": "Eksportuj trasę treningu"}}, "pt-PT": {"stringUnit": {"state": "translated", "value": "Exportar rota do treino"}}, "ru": {"stringUnit": {"state": "translated", "value": "Экспортировать маршрут тренировки"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "导出运动路线"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "匯出運動路線"}}}},
@@ -168266,118 +168296,176 @@
         }
       }
     },
-    "This sideloaded build expired %lld days ago. Re-sign it to keep it running.": {
+    "This sideloaded build expires today. Re-sign to keep it running.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser sideloadete Build ist vor %lld Tagen abgelaufen. Signiere ihn neu, damit er weiterläuft."
+            "value": "Dieser sideloadete Build läuft heute ab. Signiere ihn neu, damit er weiterläuft."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta versión instalada por sideload expiró hace %lld días. Vuelve a firmarla para que siga funcionando."
+            "value": "Esta versión instalada por sideload expira hoy. Vuelve a firmarla para que siga funcionando."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette version en sideload a expiré il y a %lld jours. Signez-la à nouveau pour continuer à l'utiliser."
+            "value": "Cette version en sideload expire aujourd'hui. Signez-la à nouveau pour continuer à l'utiliser."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa build sideloaded è scaduta %lld giorni fa. Rifirmala per continuare a usarla."
+            "value": "Questa build sideloaded scade oggi. Rifirmala per continuare a usarla."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há %lld dias. Assine-o novamente para o manter a funcionar."
+            "value": "Esta compilação instalada por sideload expira hoje. Assine-a novamente para a manter a funcionar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Срок действия этой сторонней сборки истёк %lld дн. назад. Переподпишите её, чтобы продолжить использование."
+            "value": "Срок действия этой сторонней сборки истекает сегодня. Переподпишите её, чтобы продолжить использование."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此侧载版本已于 %lld 天前过期。请重新签名以继续使用。"
+            "value": "此侧载版本今天过期。请重新签名以继续使用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這個側載建置版本已於 %lld 天前過期。請重新簽署以維持運作。"
+            "value": "這個側載建置版本今天到期。請重新簽署以維持運作。"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta załadowana z boku kompilacja wygasła %lld kilka dni temu. Podpisz go ponownie, aby nadal działał."
+            "value": "Ta kompilacja zainstalowana przez sideload wygasa dzisiaj. Podpisz ją ponownie, aby nadal działała."
           }
         }
       }
     },
-    "This sideloaded build expired 1 day ago. Re-sign it to keep it running.": {
+    "Refreshed in AltStore or SideStore since installing? This date doesn't update when you do, so check there instead.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser sideloadete Build ist vor 1 Tag abgelaufen. Signiere ihn neu, damit er weiterläuft."
+            "value": "Seit der Installation in AltStore oder SideStore aktualisiert? Dieses Datum ändert sich dadurch nicht, sieh stattdessen dort nach."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta versión instalada por sideload expiró hace 1 día. Vuelve a firmarla para que siga funcionando."
+            "value": "¿Has actualizado en AltStore o SideStore desde la instalación? Esta fecha no cambia al hacerlo, así que consúltala allí."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette version en sideload a expiré il y a 1 jour. Signez-la à nouveau pour continuer à l'utiliser."
+            "value": "Actualisé dans AltStore ou SideStore depuis l'installation ? Cette date ne se met pas à jour dans ce cas, vérifiez plutôt là-bas."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa build sideloaded è scaduta 1 giorno fa. Rifirmala per continuare a usarla."
+            "value": "Hai aggiornato in AltStore o SideStore dopo l'installazione? Questa data non si aggiorna, quindi controlla lì."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta compilação transferida expirou há 1 dia. Assine-o novamente para o manter a funcionar."
+            "value": "Atualizou no AltStore ou SideStore desde a instalação? Esta data não muda quando o faz, por isso verifique lá."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Срок действия этой сторонней сборки истёк 1 день назад. Переподпишите её, чтобы продолжить использование."
+            "value": "Обновляли в AltStore или SideStore после установки? Эта дата при этом не меняется, смотрите срок там."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此侧载版本已于 1 天前过期。请重新签名以继续使用。"
+            "value": "安装后在 AltStore 或 SideStore 中刷新过？此日期不会随之更新，请在那里查看。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這個側載建置版本已於 1 天前過期。請重新簽署以維持運作。"
+            "value": "安裝後曾在 AltStore 或 SideStore 中重新整理？這個日期不會隨之更新，請改在那裡查看。"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta załadowana z boku kompilacja wygasła 1 dzień temu. Podpisz go ponownie, aby nadal działał."
+            "value": "Odświeżono w AltStore lub SideStore od instalacji? Ta data się wtedy nie zmienia, więc sprawdź ją tam."
+          }
+        }
+      }
+    },
+    "This install has been renewed since it was set up, so the expiry date bundled with it is out of date. Check AltStore or SideStore for when it next expires.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Installation wurde seit der Einrichtung erneuert, daher ist das mitgelieferte Ablaufdatum veraltet. In AltStore oder SideStore siehst du, wann sie als Nächstes abläuft."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta instalación se ha renovado desde que se configuró, así que la fecha de caducidad incluida está desactualizada. Consulta en AltStore o SideStore cuándo vuelve a expirar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette installation a été renouvelée depuis sa configuration, donc la date d'expiration intégrée n'est plus à jour. Consultez AltStore ou SideStore pour connaître la prochaine expiration."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa installazione è stata rinnovata dopo la configurazione, quindi la data di scadenza inclusa non è aggiornata. Controlla in AltStore o SideStore quando scadrà."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta instalação foi renovada desde que foi configurada, por isso a data de expiração incluída está desatualizada. Consulte o AltStore ou SideStore para saber quando expira a seguir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта установка была продлена после настройки, поэтому встроенная дата окончания срока устарела. Узнать, когда истечёт срок, можно в AltStore или SideStore."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此安装在设置后已续期，因此随附的过期日期已过时。请在 AltStore 或 SideStore 中查看下次过期时间。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這次安裝在設定後已續期，因此隨附的到期日已過時。請在 AltStore 或 SideStore 中查看下次到期時間。"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta instalacja została odnowiona od czasu konfiguracji, więc dołączona data wygaśnięcia jest nieaktualna. Sprawdź w AltStore lub SideStore, kiedy wygaśnie następnym razem."
           }
         }
       }

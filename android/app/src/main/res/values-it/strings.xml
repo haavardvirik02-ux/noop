@@ -2828,4 +2828,45 @@
     <string name="raw_diag_ecg_probe_running">Una acquisizione potrebbe essere ancora attiva su questo strap. Il verdetto va nello strap log.</string>
     <string name="today_customize_live_session_availability">Compare oggi se le sessioni in diretta sono attivate nelle Impostazioni o una sessione è attiva.</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">Oggi a modo tuo, frequenza cardiaca leggibile da ogni app e l\'italiano</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">Punteggio malattia</string>
+    <string name="illness_score_title">Punteggio malattia</string>
+    <string name="illness_score_last_7_days">Ultimi 7 giorni</string>
+    <string name="illness_score_band_learning">Apprendimento</string>
+    <string name="illness_score_band_low">Bassa</string>
+    <string name="illness_score_band_elevated">Elevato</string>
+    <string name="illness_score_band_high">Alto</string>
+    <string name="illness_score_rising">In aumento</string>
+    <string name="illness_score_steady">Stabile</string>
+    <string name="illness_score_falling">In calo</string>
+    <string name="illness_score_advice_learning">Sto ancora imparando il tuo riferimento. Il punteggio richiede circa 14 notti di dati.</string>
+    <string name="illness_score_advice_low">I tuoi segnali sono nel loro intervallo normale.</string>
+    <string name="illness_score_advice_elevated">I segnali stanno salendo. Una giornata più tranquilla, più sonno e liquidi possono aiutare a non farli aumentare.</string>
+    <string name="illness_score_advice_high">Diversi segnali sono ben al di sopra del tuo riferimento. Valuta di riposare oggi.</string>
+    <string name="illness_score_explainer">Quanto FC a riposo, HRV, temperatura cutanea e respirazione si discostano dal tuo riferimento, nella direzione in cui una malattia tende a spingerle. Stima sul dispositivo, non una diagnosi né una probabilità.</string>
+    <string name="illness_score_out_of_100">%1$d su 100</string>
+    <string name="illness_early_title">I segnali stanno salendo</string>
+    <string name="illness_score_open_details">Apre i dettagli del punteggio malattia</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">Prontezza a bere</string>
+    <string name="drink_readiness_title">Prontezza a bere</string>
+    <string name="drink_readiness_ready">Pronto</string>
+    <string name="drink_readiness_go_easy">Vacci piano</string>
+    <string name="drink_readiness_skip">Stasera meglio di no</string>
+    <string name="drink_readiness_advice_ready">Il tuo corpo è in buona forma per bere qualcosa stasera.</string>
+    <string name="drink_readiness_advice_go_easy">Oggi qualcosa non va. Se bevi, resta leggero.</string>
+    <string name="drink_readiness_advice_skip">Il tuo corpo è già sotto sforzo. Stasera è meglio evitare.</string>
+    <string name="drink_readiness_advice_learning">Servono circa una settimana di notti per imparare il tuo normale.</string>
+    <string name="drink_readiness_reason_recovering">Ancora in recupero dall\'ultima serata con alcol</string>
+    <string name="drink_readiness_reason_illness_high">Il punteggio malattia è alto</string>
+    <string name="drink_readiness_reason_illness_elevated">Il punteggio malattia è elevato</string>
+    <string name="drink_readiness_reason_hrv_low">L\'HRV è sotto il tuo normale</string>
+    <string name="drink_readiness_reason_hrv_very_low">L\'HRV è ben sotto il tuo normale</string>
+    <string name="drink_readiness_reason_rhr_high">La FC a riposo è sopra il tuo normale</string>
+    <string name="drink_readiness_reason_rhr_very_high">La FC a riposo è ben sopra il tuo normale</string>
+    <string name="drink_readiness_reason_recent">Hai bevuto %1$d degli ultimi 3 giorni</string>
+    <string name="drink_readiness_typical_recovery">Di solito ti servono circa %1$d notti per tornare alla normalità dopo aver bevuto.</string>
+    <string name="drink_readiness_footer">Basato su HRV, FC a riposo, punteggio malattia e bevute registrate. Una regola pratica, non un consiglio medico.</string>
 </resources>

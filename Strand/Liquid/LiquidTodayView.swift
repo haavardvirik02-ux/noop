@@ -375,6 +375,14 @@ struct LiquidTodayView: View {
                         case .workouts: lastWorkoutsSection
                         case .heartRate: heartRateSection
                         case .recoveryVitals: recoveryVitalsSection
+                        case .illnessScore:
+                            if selectedDayOffset == 0 {
+                                IllnessScoreHomeSection()
+                            }
+                        case .alcoholReadiness:
+                            if selectedDayOffset == 0 {
+                                AlcoholReadinessHomeSection()
+                            }
                         case .yourCards: yourCardsSection
                         case .menstrualCycle:
                             if selectedDayOffset == 0 { MenstrualCycleHomeCard() }

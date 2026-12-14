@@ -2873,4 +2873,45 @@
     <string name="raw_diag_ecg_probe_running">Auf diesem Strap läuft möglicherweise noch eine Aufzeichnung. Das Ergebnis steht im Strap-Log.</string>
     <string name="today_customize_live_session_availability">Erscheint heute, wenn Live Sessions in den Einstellungen aktiviert sind oder eine Session aktiv ist.</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">Today nach Ihren Wünschen, Herzfrequenz für jede App und Italienisch</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">Krankheitswert</string>
+    <string name="illness_score_title">Krankheitswert</string>
+    <string name="illness_score_last_7_days">Letzte 7 Tage</string>
+    <string name="illness_score_band_learning">Lernt</string>
+    <string name="illness_score_band_low">Niedrig</string>
+    <string name="illness_score_band_elevated">Erhöht</string>
+    <string name="illness_score_band_high">Hoch</string>
+    <string name="illness_score_rising">Steigend</string>
+    <string name="illness_score_steady">Stabil</string>
+    <string name="illness_score_falling">Fallend</string>
+    <string name="illness_score_advice_learning">Deine Basislinie wird noch gelernt. Der Wert braucht etwa 14 Nächte an Daten.</string>
+    <string name="illness_score_advice_low">Deine Signale liegen im normalen Bereich.</string>
+    <string name="illness_score_advice_elevated">Die Signale steigen langsam. Ein ruhigerer Tag, mehr Schlaf und Flüssigkeit können helfen, dass es nicht mehr wird.</string>
+    <string name="illness_score_advice_high">Mehrere Signale liegen deutlich über deiner Basislinie. Überlege, dich heute auszuruhen.</string>
+    <string name="illness_score_explainer">Wie weit Ruhepuls, HRV, Hauttemperatur und Atmung von deiner eigenen Basislinie abweichen, in die Richtung, in die Krankheit sie typischerweise verschiebt. Schätzung auf dem Gerät, keine Diagnose und keine Wahrscheinlichkeit.</string>
+    <string name="illness_score_out_of_100">%1$d von 100</string>
+    <string name="illness_early_title">Die Signale steigen langsam</string>
+    <string name="illness_score_open_details">Öffnet die Details zum Krankheitswert</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">Trinkbereitschaft</string>
+    <string name="drink_readiness_title">Trinkbereitschaft</string>
+    <string name="drink_readiness_ready">Bereit</string>
+    <string name="drink_readiness_go_easy">Langsam angehen</string>
+    <string name="drink_readiness_skip">Heute besser nicht</string>
+    <string name="drink_readiness_advice_ready">Dein Körper ist heute Abend gut in Form für ein Getränk.</string>
+    <string name="drink_readiness_advice_go_easy">Heute stimmt etwas nicht ganz. Wenn du trinkst, dann nur wenig.</string>
+    <string name="drink_readiness_advice_skip">Dein Körper ist bereits belastet. Heute Abend lässt du es besser.</string>
+    <string name="drink_readiness_advice_learning">Braucht etwa eine Woche an Nächten, um deinen Normalwert zu lernen.</string>
+    <string name="drink_readiness_reason_recovering">Noch in Erholung vom letzten Abend mit Alkohol</string>
+    <string name="drink_readiness_reason_illness_high">Krankheitswert ist hoch</string>
+    <string name="drink_readiness_reason_illness_elevated">Krankheitswert ist erhöht</string>
+    <string name="drink_readiness_reason_hrv_low">HRV liegt unter deinem Normalwert</string>
+    <string name="drink_readiness_reason_hrv_very_low">HRV liegt deutlich unter deinem Normalwert</string>
+    <string name="drink_readiness_reason_rhr_high">Ruhepuls liegt über deinem Normalwert</string>
+    <string name="drink_readiness_reason_rhr_very_high">Ruhepuls liegt deutlich über deinem Normalwert</string>
+    <string name="drink_readiness_reason_recent">An %1$d der letzten 3 Tage getrunken</string>
+    <string name="drink_readiness_typical_recovery">Du brauchst nach Alkohol meist etwa %1$d Nächte, um wieder normal zu sein.</string>
+    <string name="drink_readiness_footer">Basierend auf deiner HRV, deinem Ruhepuls, deinem Krankheitswert und deinen erfassten Getränken. Eine Faustregel, kein medizinischer Rat.</string>
 </resources>

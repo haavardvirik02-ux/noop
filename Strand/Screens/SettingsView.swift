@@ -2694,7 +2694,7 @@ struct SettingsView: View {
     /// the live sideload-cert expiry when we can read it, with a gentle warning under ~3 days.
     private var iphoneExpectations: some View {
         let diag = IOSDiagnostics.capture()
-        let expiry = diag.expiryDaysRemaining()
+        let expiry = diag.sideloadExpiryStatus()
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "iphone.gen3")
@@ -2710,17 +2710,30 @@ struct SettingsView: View {
             iphoneExpectationLine(String(localized: "Background Bluetooth has OS limits: iOS may pause NOOP when it's not in the foreground, so keep it open while syncing a fresh strap."))
             iphoneExpectationLine(String(localized: "On a beta version of iOS, things can break that work on the release build."))
 
-            if let days = expiry {
-                let warning = days <= 3
+            if let expiry {
+                let warning: Bool = {
+                    if case .daysRemaining(let days) = expiry { return days <= 3 }
+                    return false
+                }()
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: warning ? "exclamationmark.triangle.fill" : "clock.badge.checkmark")
                         .font(.system(size: 13))
                         .foregroundStyle(warning ? StrandPalette.statusWarning : StrandPalette.textTertiary)
                         .accessibilityHidden(true)
-                    Text(expiryMessage(days))
-                        .font(StrandFont.footnote)
-                        .foregroundStyle(warning ? StrandPalette.statusWarning : StrandPalette.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(expiryMessage(expiry))
+                            .font(StrandFont.footnote)
+                            .foregroundStyle(warning ? StrandPalette.statusWarning : StrandPalette.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if case .daysRemaining = expiry {
+                            // The date comes from the profile bundled at install; an AltStore/SideStore
+                            // refresh renews outside the bundle, so it can't move this number.
+                            Text("Refreshed in AltStore or SideStore since installing? This date doesn't update when you do, so check there instead.")
+                                .font(StrandFont.caption)
+                                .foregroundStyle(StrandPalette.textTertiary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
                 .padding(.top, 2)
             }
@@ -2735,12 +2748,12 @@ struct SettingsView: View {
         )
     }
 
-    private func expiryMessage(_ days: Int) -> String {
-        if days < 0 {
-            let expired = -days
-            return expired == 1
-                ? String(localized: "This sideloaded build expired 1 day ago. Re-sign it to keep it running.")
-                : String(localized: "This sideloaded build expired \(expired) days ago. Re-sign it to keep it running.")
+    private func expiryMessage(_ status: IOSDiagnostics.SideloadExpiryStatus) -> String {
+        guard case .daysRemaining(let days) = status else {
+            return String(localized: "This install has been renewed since it was set up, so the expiry date bundled with it is out of date. Check AltStore or SideStore for when it next expires.")
+        }
+        if days == 0 {
+            return String(localized: "This sideloaded build expires today. Re-sign to keep it running.")
         }
         return days == 1
             ? String(localized: "This sideloaded build expires in 1 day. Re-sign to keep it running.")

@@ -3,6 +3,7 @@ import Foundation
 import ActivityKit
 import Combine
 import UIKit
+import StrandAnalytics
 
 /// Starts, updates, and ends the live-HR Live Activity on the Lock Screen and in the Dynamic Island: the heart rate
 /// while the strap measures it, the dash while it does not. It follows the strap from process start (`follow`).
@@ -57,7 +58,9 @@ final class LiveActivityController {
         // nothing, so the banner kept the last number until iOS's stale date drew the dash.
         LiveHRBannerInputs.settled([model.live.$heartRate.map { _ in () }.eraseToAnyPublisher(),
                                     model.live.$connected.map { _ in () }.eraseToAnyPublisher(),
-                                    model.$bpm.map { _ in () }.eraseToAnyPublisher()])
+                                    model.$bpm.map { _ in () }.eraseToAnyPublisher(),
+                                    // A workout starting, pausing or ending changes what the banner shows.
+                                    model.$activeWorkout.map { _ in () }.eraseToAnyPublisher()])
             .sink { [weak self] in self?.refreshBanner() }
             .store(in: &cancellables)
         // The switch is the one way to be rid of the banner, so it acts at once — not at the next heart-rate tick,
@@ -86,10 +89,54 @@ final class LiveActivityController {
         guard let model else { return }
         let connected = model.live.connected
         let day = model.repo.cachedWidgetAnchor()
-        update(bpm: connected ? (model.bpm ?? model.live.heartRate) : nil,
+        let bpm = connected ? (model.bpm ?? model.live.heartRate) : nil
+        update(bpm: bpm,
                recovery: day?.recovery.map { Int($0.rounded()) }, connected: connected, standsAside: standsAside(),
                appActive: appActive ?? (UIApplication.shared.applicationState == .active),
-               effort: day?.strain.map { Int($0.rounded()) })
+               effort: day?.strain.map { Int($0.rounded()) },
+               workout: workoutReadout(model, bpm: bpm))
+    }
+
+    /// What the banner shows of a running workout, or nil with none running.
+    struct WorkoutReadout: Equatable {
+        var sport: String
+        var timerStart: Date?
+        var pausedSeconds: Int?
+        var zone: Int?
+        var kcal: Int?
+    }
+
+    /// Calories are re-estimated over the whole window, so not on every tick: once per `kcalEvery` new samples.
+    private var kcalMemo: (start: Date, count: Int, kcal: Int)?
+    private static let kcalEvery = 10
+
+    private func workoutReadout(_ model: AppModel, bpm: Int?) -> WorkoutReadout? {
+        guard let w = model.activeWorkout else {
+            kcalMemo = nil
+            return nil
+        }
+        let now = Date()
+        let elapsed = w.elapsed(at: now)
+        let zone = bpm.map { model.profile.hrZoneSet.zoneNumber(forBPM: Double($0)) }
+        var kcal = kcalMemo.flatMap { $0.start == w.start ? $0.kcal : nil }
+        let count = w.samples.count
+        if count >= 2, kcalMemo?.start != w.start || count - (kcalMemo?.count ?? 0) >= Self.kcalEvery
+            || count < (kcalMemo?.count ?? 0) {
+            let profile = model.profile
+            let up = UserProfile(weightKg: profile.weightKg, heightCm: profile.heightCm,
+                                 age: Double(profile.age), sex: profile.sex)
+            // Same model and inputs as the saved workout (`AppModel.endWorkout`), so the banner's number is the
+            // one the workout is saved with, give or take the last few seconds.
+            let resting = model.repo.today?.restingHr.map(Double.init) ?? StrainScorer.defaultRestingHR
+            let value = Int(Calories.estimateBoutCalories(w.samples, profile: up, hrmax: Double(profile.hrMax),
+                                                          restingHR: resting).0.rounded())
+            kcalMemo = (w.start, count, value)
+            kcal = value
+        }
+        return WorkoutReadout(sport: w.sport,
+                              timerStart: w.isPaused ? nil : now.addingTimeInterval(-elapsed),
+                              pausedSeconds: w.isPaused ? Int(elapsed) : nil,
+                              zone: zone, kcal: kcal)
     }
 
     /// Drive the activity from the latest live values (`LiveHRBannerLifecycle` decides start / push / end). Starts
@@ -99,7 +146,7 @@ final class LiveActivityController {
     /// (`standsAside`). Pushed when what it shows changes, and often enough to stay fresh (`LiveHRBannerPushPolicy`,
     /// `staleAfter`).
     private func update(bpm: Int?, recovery: Int?, connected: Bool, standsAside: Bool, appActive: Bool,
-                        effort: Int?) {
+                        effort: Int?, workout: WorkoutReadout? = nil) {
         guard authInfo.areActivitiesEnabled else { return }
 
         // A banner iOS ended (after about eight hours) or the user swiped away is gone: forget it, so the next time
@@ -131,10 +178,12 @@ final class LiveActivityController {
 
         // The switch (#336) and the gym banner on screen end it; nothing that passes does (`LiveHRBannerLifecycle`).
         let now = Date()
-        let switchOn = UnitPrefs.liveActivityEnabled()
+        // A running workout keeps the banner up whatever the switch says, and starts it with the strap link down:
+        // its Stop button is the point (sessions were left running for hours).
+        let switchOn = UnitPrefs.liveActivityEnabled() || workout != nil
         let age = startedAt.map { now.timeIntervalSince($0) }
         let step = LiveHRBannerLifecycle.step(
-            switchOn: switchOn, standsAside: standsAside, linkUp: connected,
+            switchOn: switchOn, standsAside: standsAside, linkUp: connected || workout != nil,
             showing: activity != nil, age: age, appActive: appActive)
         switch step {
         case .nothing: return
@@ -150,8 +199,18 @@ final class LiveActivityController {
         // Link down: the dash, never the last number (`bonded` stays true across a disconnect, and keying off it once
         // left a fabricated "live" HR standing). No timed end: a timer in a suspended app fires at its next wake,
         // which is typically the strap coming back — exactly when the banner should stay.
+        // The running clock's reference start moves by a fraction of a second between ticks (it is derived from
+        // `now`); keep the shown one unless it is off by a second or more, so the clock alone never forces a push.
+        var timerStart = workout?.timerStart
+        if let shown = shownState?.workoutTimerStart, let t = timerStart, abs(shown.timeIntervalSince(t)) < 1 {
+            timerStart = shown
+        }
         let state = NOOPActivityAttributes.ContentState(bpm: connected ? bpm : nil, recovery: recovery,
-                                                        bonded: connected, effort: effort)
+                                                        bonded: connected, effort: effort,
+                                                        workoutSport: workout?.sport,
+                                                        workoutTimerStart: timerStart,
+                                                        workoutPausedSeconds: workout?.pausedSeconds,
+                                                        workoutZone: workout?.zone, workoutKcal: workout?.kcal)
 
         if step == .renew, activity != nil {
             // The fresh banner first, then the old one goes, so the Lock Screen is never without one; if iOS refuses

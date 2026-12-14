@@ -2876,4 +2876,45 @@
     <string name="raw_diag_ecg_probe_running">Na tym pasku może nadal trwać zapis. Werdykt trafia do strap log.</string>
     <string name="today_customize_live_session_availability">Pojawia się dzisiaj, gdy sesje na żywo są włączone w Ustawieniach lub trwa sesja.</string>
     <string name="l10n_app_changelog_today_your_way_heart_rate_any_5e1308b3">Dziś po swojemu, tętno dostępne dla każdej aplikacji i język włoski</string>
+
+    <!-- Illness score card / Today tile + early nudge -->
+    <string name="today_section_illness_score">Wskaźnik choroby</string>
+    <string name="illness_score_title">Wskaźnik choroby</string>
+    <string name="illness_score_last_7_days">Ostatnie 7 dni</string>
+    <string name="illness_score_band_learning">Nauka</string>
+    <string name="illness_score_band_low">Niski</string>
+    <string name="illness_score_band_elevated">Podwyższony</string>
+    <string name="illness_score_band_high">Wysoki</string>
+    <string name="illness_score_rising">Rośnie</string>
+    <string name="illness_score_steady">Stały</string>
+    <string name="illness_score_falling">Spada</string>
+    <string name="illness_score_advice_learning">Wciąż uczę się Twojej wartości bazowej. Wskaźnik potrzebuje około 14 nocy danych.</string>
+    <string name="illness_score_advice_low">Twoje sygnały są w normalnym zakresie.</string>
+    <string name="illness_score_advice_elevated">Sygnały powoli rosną. Spokojniejszy dzień, więcej snu i płynów mogą pomóc, by się nie nasilały.</string>
+    <string name="illness_score_advice_high">Kilka sygnałów jest wyraźnie powyżej Twojej wartości bazowej. Rozważ dziś odpoczynek.</string>
+    <string name="illness_score_explainer">Jak daleko tętno spoczynkowe, HRV, temperatura skóry i oddech odbiegają od Twojej wartości bazowej, w kierunku, w którym zwykle przesuwa je choroba. Szacunek na urządzeniu, nie diagnoza ani prawdopodobieństwo.</string>
+    <string name="illness_score_out_of_100">%1$d na 100</string>
+    <string name="illness_early_title">Sygnały powoli rosną</string>
+    <string name="illness_score_open_details">Otwiera szczegóły wskaźnika choroby</string>
+
+    <!-- Drink readiness (Today tile) -->
+    <string name="today_section_alcohol_readiness">Gotowość do picia</string>
+    <string name="drink_readiness_title">Gotowość do picia</string>
+    <string name="drink_readiness_ready">Gotowy</string>
+    <string name="drink_readiness_go_easy">Ostrożnie</string>
+    <string name="drink_readiness_skip">Dziś lepiej odpuść</string>
+    <string name="drink_readiness_advice_ready">Twój organizm jest dziś w dobrej formie na drinka.</string>
+    <string name="drink_readiness_advice_go_easy">Dziś coś jest nie tak. Jeśli pijesz, to niewiele.</string>
+    <string name="drink_readiness_advice_skip">Twój organizm jest już obciążony. Dziś lepiej sobie odpuścić.</string>
+    <string name="drink_readiness_advice_learning">Potrzeba około tygodnia nocy, by poznać Twoją normę.</string>
+    <string name="drink_readiness_reason_recovering">Wciąż regenerujesz się po ostatnim wieczorze z alkoholem</string>
+    <string name="drink_readiness_reason_illness_high">Wskaźnik choroby jest wysoki</string>
+    <string name="drink_readiness_reason_illness_elevated">Wskaźnik choroby jest podwyższony</string>
+    <string name="drink_readiness_reason_hrv_low">HRV jest poniżej Twojej normy</string>
+    <string name="drink_readiness_reason_hrv_very_low">HRV jest wyraźnie poniżej Twojej normy</string>
+    <string name="drink_readiness_reason_rhr_high">Tętno spoczynkowe jest powyżej Twojej normy</string>
+    <string name="drink_readiness_reason_rhr_very_high">Tętno spoczynkowe jest wyraźnie powyżej Twojej normy</string>
+    <string name="drink_readiness_reason_recent">Alkohol w %1$d z ostatnich 3 dni</string>
+    <string name="drink_readiness_typical_recovery">Zwykle potrzebujesz około %1$d nocy, by wrócić do normy po alkoholu.</string>
+    <string name="drink_readiness_footer">Na podstawie Twojego HRV, tętna spoczynkowego, wskaźnika choroby i zapisanych drinków. Praktyczna wskazówka, nie porada medyczna.</string>
 </resources>

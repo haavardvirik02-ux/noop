@@ -75,4 +75,27 @@ class IllnessAlertPolicyTest {
         assertFalse(IllnessAlertPolicy.shouldNotify(null, true, "2026-06-09", "2026-06-10"))
         assertTrue(IllnessAlertPolicy.shouldNotify("strained", false, "2026-06-09", "2026-06-11"))
     }
+
+    // ── Early "signals are creeping up" nudge (twin of Swift IllnessEarlyNudgePolicyTests) ──
+
+    @Test
+    fun earlyNudgeFiresOnlyOnEnteringMild() {
+        assertTrue(IllnessAlertPolicy.shouldNotifyEarly(true, true, false, null, null, "2026-06-10"))
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(true, true, true, null, null, "2026-06-10"))
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(false, true, false, null, null, "2026-06-10"))
+    }
+
+    /** No stored previous state (first run / upgrade) is unknown, not a transition. */
+    @Test
+    fun earlyNudgeNeedsAnEstablishedPreviousState() {
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(true, true, null, null, null, "2026-06-10"))
+    }
+
+    @Test
+    fun earlyNudgeRespectsTheWatchToggleAndBothDayGates() {
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(true, false, false, null, null, "2026-06-10"))
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(true, true, false, "2026-06-10", null, "2026-06-10"))
+        assertFalse(IllnessAlertPolicy.shouldNotifyEarly(true, true, false, null, "2026-06-10", "2026-06-10"))
+        assertTrue(IllnessAlertPolicy.shouldNotifyEarly(true, true, false, "2026-06-09", "2026-06-09", "2026-06-10"))
+    }
 }
